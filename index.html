@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spieleecke</title>
+<meta name="description" content="Kartenspiele mit trainierten KI-Gegnern – direkt im Browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Lilita+One&family=Press+Start+2P&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #1f1b24; --soft: #77707d; --bg: #ffffff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--ink); font: 17px/1.45 "Fredoka", system-ui, sans-serif; min-height: 100vh; }
+
+  /* Kopf: handgezeichneter Schriftzug, daneben lugt beim Darüberfahren eine Karte hervor */
+  header { position: relative; text-align: center; padding: 46px 16px 26px; max-width: 880px; margin: 0 auto; }
+  h1 { font: 400 clamp(44px, 9vw, 76px)/1 "Permanent Marker", cursive; margin: 0; letter-spacing: .02em; transform: rotate(-2deg); display: inline-block; }
+  header p { color: var(--soft); margin: 12px auto 0; max-width: 480px; font-size: 16px; }
+  .peek { position: absolute; right: 22px; bottom: 6px; width: 62px; height: 92px; overflow: hidden; }
+  .peek img { position: absolute; left: 0; bottom: -64px; width: 62px; border-radius: 6px; border: 2px solid var(--ink); transform: rotate(8deg);
+    transition: bottom .25s cubic-bezier(.3,.7,.2,1.6), transform .25s; }
+  header:hover .peek img, .peek:hover img { bottom: 2px; transform: rotate(-4deg); }
+
+  /* Kacheln: breite Banner, Name groß im Bild, kurzes knackiges Vergrößern beim Darüberfahren */
+  main { max-width: 880px; margin: 0 auto; padding: 0 16px 56px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .tile { position: relative; display: block; aspect-ratio: 8 / 3; border-radius: 15px; overflow: hidden; border: 3px solid var(--ink);
+    text-decoration: none; color: inherit; background: var(--c); transition: transform .07s linear, box-shadow .07s linear; }
+  .tile:hover, .tile:focus-visible { transform: scale(1.03); box-shadow: 3px 3px 5px rgba(0,0,0,.12); outline: none; }
+  .tile:active { transform: scale(.99); }
+  .tile .bg { position: absolute; inset: 0; background: center / cover no-repeat; }
+  .tile .hero { position: absolute; top: 12%; height: 104%; border-radius: 8px; border: 3px solid var(--ink); transform: rotate(var(--r));
+    transition: transform .2s cubic-bezier(.3,.7,.2,1.6); }
+  .tile:hover .hero { transform: rotate(0deg) translateY(-6%); }
+  .tile .name { position: absolute; left: 6%; top: 50%; transform: translateY(-50%) rotate(-3deg); margin: 0; line-height: .95; }
+
+  .kuh { --c: #2f6b3a; }
+  .kuh .bg { filter: saturate(1.1); }
+  .kuh .hero { right: 6%; --r: 9deg; }
+  .kuh .name { font: 400 clamp(30px, 6vw, 50px) "Lilita One", sans-serif; color: #ffd84a;
+    text-shadow: 3px 3px 0 #5b2d12, -2px -2px 0 #5b2d12, 2px -2px 0 #5b2d12, -2px 2px 0 #5b2d12, 0 3px 0 #5b2d12; }
+  .wiz { --c: #221c3e; }
+  .wiz .bg { background-position: center 30%; }
+  .wiz .hero { right: 7%; --r: -8deg; border-color: #e8b33a; box-shadow: 0 0 0 3px var(--ink), 0 0 22px 6px rgba(179,166,234,.55); }
+  .wiz .name { font: 400 clamp(18px, 3.6vw, 30px) "Press Start 2P", monospace; color: #ffe08a; letter-spacing: .04em;
+    text-shadow: 3px 3px 0 #6e4a12, -2px -2px 0 #16132a, 2px -2px 0 #16132a, -2px 2px 0 #16132a; }
+
+  .soon { aspect-ratio: 8 / 3; border-radius: 15px; border: 3px dashed #cfc8d6; display: grid; place-items: center; color: var(--soft);
+    font: 400 24px "Permanent Marker", cursive; }
+  footer { text-align: center; color: var(--soft); font-size: 13px; padding: 0 16px 36px; }
+  @media (max-width: 640px) { main { grid-template-columns: 1fr; } .peek { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .tile, .tile .hero, .peek img { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Spieleecke</h1>
+  <p>Kartenspiele gegen KI-Gegner, die per Reinforcement Learning trainiert wurden – direkt im Browser.</p>
+  <div class="peek" aria-hidden="true"><img src="img/kuhhandel_kuh.webp" alt=""></div>
+</header>
+<main>
+  <a class="tile kuh" href="/kuhhandel/" aria-label="Kuhhandel spielen">
+    <div class="bg" style="background-image:url(img/kuhhandel_tisch.webp)"></div>
+    <img class="hero" src="img/kuhhandel_kuh.webp" alt="">
+    <h2 class="name">Kuh&shy;handel</h2>
+  </a>
+  <a class="tile wiz" href="/wizard/" aria-label="Wizard spielen">
+    <div class="bg" style="background-image:url(img/wizard_bg.jpg)"></div>
+    <img class="hero" src="img/wizard_karte.jpg" alt="">
+    <h2 class="name">WIZARD</h2>
+  </a>
+  <div class="soon">Bald mehr …</div>
+</main>
+<footer>Inoffizielle Fan-Projekte – nicht verbunden mit den Verlagen der Originalspiele.</footer>
+</body>
+</html>

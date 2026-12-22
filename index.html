@@ -65,14 +65,14 @@ body.wahl{background:#0d2540}
 .paket b{margin-top:calc(var(--a)*.13);font:400 clamp(25px,calc(var(--a)*.19),52px)/1.1 "Permanent Marker",cursive;color:#a3132a;text-shadow:0 1px 0 #fff}
 .huepf{display:block;width:var(--a);height:var(--a);perspective:calc(var(--a)*5);animation:huepf 4.6s infinite}
 .paket:nth-child(2) .huepf{animation-delay:-2.1s;animation-duration:5.3s}
-.wuerfel{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transform:translateZ(calc(var(--a)/-2)) rotateX(-13deg) rotateY(-20deg);transition:transform .32s cubic-bezier(.3,.9,.4,1);animation:dreh 6.4s ease-in-out infinite alternate}
+.wuerfel{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transform:translateZ(calc(var(--a)/-2)) rotateX(-13deg) rotateY(-20deg);animation:dreh 6.4s ease-in-out infinite alternate}
 .paket:nth-child(2) .wuerfel{animation-delay:-4s;animation-duration:7.2s}
-.wuerfel>:not(.karten){position:absolute;inset:0;width:100%;height:100%;border-radius:2.5%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.wuerfel>:not(.karten){position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .wuerfel{--h:calc(var(--a)/2);--g:linear-gradient(90deg,transparent 40.5%,#d99a0c 0 41.5%,#f3bb1f 0 58.5%,#d99a0c 0 59.5%,transparent 0),linear-gradient(transparent 40.5%,#d99a0c 0 41.5%,#eeb419 0 58.5%,#d99a0c 0 59.5%,transparent 0)}
 .vorn{transform:translateZ(var(--h))}
-.links,.rechts{background:linear-gradient(#0002,#0004),var(--g),#c80f24}.links{transform:rotateY(-90deg) translateZ(var(--h))}.rechts{transform:rotateY(90deg) translateZ(var(--h))}
-.oben{background:linear-gradient(#fff3,#fff1),var(--g),#dd1a30;transform:rotateX(90deg) translateZ(var(--h))}
-.hinten{background:#8d0a1b;transform:rotateY(180deg) translateZ(var(--h))}
+.links,.rechts{background:linear-gradient(#0002,#0004),var(--g),#c80f24}.links{transform:rotateY(-90deg) translateZ(var(--h)) scale(1.006)}.rechts{transform:rotateY(90deg) translateZ(var(--h)) scale(1.006)}
+.oben{background:linear-gradient(#fff3,#fff1),var(--g),#dd1a30;transform:rotateX(90deg) translateZ(var(--h)) scale(1.006)}
+.hinten{background:#8d0a1b;transform:rotateY(180deg) translateZ(var(--h)) scale(1.006)}
 .innen{background:linear-gradient(#5d0612,#8d0a1b);transform:translateZ(calc(var(--h)*-1));backface-visibility:visible!important;-webkit-backface-visibility:visible!important}
 .wuerfel>i.innen{display:none}.auf .wuerfel>i.innen{display:block}
 .auf :is(.links,.rechts){backface-visibility:visible;-webkit-backface-visibility:visible}
@@ -89,7 +89,8 @@ body.wahl{background:#0d2540}
 .huepf{transform-origin:50% 100%}
 @media(hover:hover){.paket:hover .huepf{animation-duration:1.9s}}
 .flug .paket :is(b,.schatten){opacity:0;transition:opacity .25s}.flug .paket:not(.dran){opacity:0;transform:scale(.8);transition:.35s}
-.flug .paket .huepf{animation:none}.paket.dran .wuerfel{animation:none;transform:translateZ(calc(var(--a)/-2))}
+.paket.dran{z-index:3}.flug .paket.dran .schatten{animation:none}.paket{transition:scale .15s}.paket:active{scale:.96}.flug .paket:active{scale:1}
+#hinweis:not([hidden]),#zurueck:not([hidden]),#ton{animation:sanft .4s}@keyframes sanft{from{opacity:0}}
 @media(orientation:portrait){#pakete{--a:min(54vw,30svh,340px);flex-direction:column;gap:calc(var(--a)*.27);margin-top:4svh}.paket:nth-child(1){margin-right:24vw}.paket:nth-child(2){margin-left:24vw}
   #wahl::after{height:70%;bottom:-10%}#wald{bottom:54%;height:22%}}
 @media(max-height:520px) and (orientation:landscape){#spiel{padding:14px 18px;gap:6px}#faecher{height:31vh;min-height:0}#satz{margin-top:12px}.kuhhandel #titel{font-size:44px}.wizard #titel{font-size:32px}}

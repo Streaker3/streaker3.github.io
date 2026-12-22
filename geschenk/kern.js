@@ -29,7 +29,7 @@ export function buehne(canvas) {
 
   const k = { THREE, renderer, scene, camera, W: 5, H: 10, R: 6, unten: 0.03 };
   k.groesse = () => {
-    const w = innerWidth, h = innerHeight;
+    const w = innerWidth, h = innerHeight; if (w === k.w && h === k.h) return; k.w = w; k.h = h;
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.position.set(0, 0, k.H / 2 / Math.tan((FOV * Math.PI) / 360)); camera.updateProjectionMatrix();
     k.W = k.H * camera.aspect; k.R = Math.hypot(k.W, k.H) / 2;

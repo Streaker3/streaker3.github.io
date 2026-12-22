@@ -20,6 +20,7 @@ const vorrat = {}; let baut = false;
 async function vorbereiten() {
   if (baut || RUHIG) return; baut = true;
   try {
+    ton.wecken(true);
     await document.fonts.load('40px "Permanent Marker"', "Kiki Fernando").catch(() => {});
     for (const pid of Object.keys(PERSONEN)) {
       if (vorrat[pid] || speicher.lies("geschenk-" + pid)) continue;
@@ -148,8 +149,7 @@ function paketeMalen() {
 $("#pakete").addEventListener("click", (e) => {
   const el = e.target.closest(".paket"); if (!el || e.metaKey || e.ctrlKey) return;
   e.preventDefault(); if (zustand !== "wahl") return;
-  const p = el.dataset.p; requestAnimationFrame(() => setTimeout(() => ton.wecken(), 30));   // Audio starten kostet Zeit: erst die Bewegung
-  history.pushState(null, "", "#" + p);
+  const p = el.dataset.p; ton.wecken(); history.pushState(null, "", "#" + p);
   if (!el.classList.contains("auf")) return void verpacken(p, null, el);
   // offenes Geschenk: hineinzoomen und das Spiel zeigen
   if (RUHIG) return offen(p);

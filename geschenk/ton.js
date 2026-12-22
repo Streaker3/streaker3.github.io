@@ -2,7 +2,8 @@
 let c = null, out = null, hall = null, rausch = null;
 export let an = true;
 export function setAn(v) { an = v; if (out) out.gain.value = v ? 0.8 : 0; }
-export function wecken() {
+/** Tonanlage schon auf der Startseite aufbauen (teuer); starten darf sie erst beim Antippen */
+export function wecken(nurAnlegen = false) {
   try {
     if (!c) {
       c = new (window.AudioContext || window.webkitAudioContext)();
@@ -13,7 +14,7 @@ export function wecken() {
       hall = c.createConvolver(); hall.buffer = ir; const g = c.createGain(); g.gain.value = 0.35; hall.connect(g); g.connect(out);
       rausch = c.createBuffer(1, c.sampleRate * 2, c.sampleRate); const d = rausch.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     }
-    if (c.state !== "running") c.resume()?.catch?.(() => {});
+    if (!nurAnlegen && c.state !== "running") c.resume()?.catch?.(() => {});
   } catch (e) { c = null; }
 }
 export function schlafen() { if (c && c.state === "running") c.suspend(); }

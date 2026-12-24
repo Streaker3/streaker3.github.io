@@ -77,7 +77,7 @@ let macher = null;
 function bauen(m) { macher = m || macher; variante?.weg(); bogen?.weg(); teile?.weg(); teile = schnipsel(k); variante = macher(k, { teile, ton, blitz }); bogen = schleife(k, PERSONEN[person].name); }
 function blitz() { const b = $("#blitz"); b.classList.remove("an"); void b.offsetWidth; b.classList.add("an"); }
 function fuellen() {
-  const P = PERSONEN[person], S = SPIELE[P.spiel]; $("#gruss").textContent = P.gruss; $("#titel").textContent = S.titel; $("#satz").textContent = S.satz; $("#los").href = S.link; $("#los").textContent = "Play " + S.titel; document.title = P.gruss;
+  const P = PERSONEN[person], S = SPIELE[P.spiel]; $("#gruss").textContent = P.gruss; $("#titel").textContent = S.titel; $("#satz").textContent = S.satz; $("#los").href = S.link; $("#los").textContent = "Play " + S.titel; $("#zweites").hidden = !P.zweites; if (P.zweites) $("#zweites").href = P.zweites; document.title = P.gruss;
   $("#faecher").replaceChildren(...S.karten.map((n, i) => { const b = new Image(); b.src = `${BILD}${n}.jpg`; b.alt = ""; b.style.setProperty("--i", i - 2); b.style.setProperty("--n", [2, 1, 0, 3, 4][i]); return b; }));
 }
 function enthuellen(sofort) {

@@ -48,6 +48,7 @@ body:not(.bereit) #buehne,.ohne3d #buehne{background:linear-gradient(90deg,trans
 .wizard #faecher img{border-radius:4px;outline:3px solid #e8b33a}
 #satz{margin:0;font-size:18px;text-shadow:0 1px 5px #000c}
 .knoepfe{display:grid;gap:8px;justify-items:center}#los{display:inline-grid;place-items:center;min-height:58px;padding:0 34px;border-radius:30px;font:400 23px "Lilita One",sans-serif;text-decoration:none;background:#ffcb2e;color:#4a1406;box-shadow:0 5px 0 #a86a00,0 12px 26px #0007}#los:active{transform:translateY(4px);box-shadow:0 1px 0 #a86a00}
+#zweites{display:inline-flex;align-items:center;gap:9px;min-height:52px;margin-top:8px;padding:0 26px;border-radius:30px;font:400 20px "Lilita One",sans-serif;text-decoration:none;background:#c4061f;color:#fff;box-shadow:0 5px 0 #6d0312,0 12px 26px #0007}#zweites:active{transform:translateY(4px);box-shadow:0 1px 0 #6d0312}
 #nochmal{background:none;border:0;color:#fff;font:400 16px Fredoka,sans-serif;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 14px;cursor:pointer;text-shadow:0 1px 5px #000c}
 .offen:not(.sofort) #faecher img{animation:karte .95s calc(.1s + var(--n)*.07s) cubic-bezier(.2,1.5,.4,1) backwards}@keyframes karte{from{transform:translate(-50%,10%) scale(.2) rotate(0);opacity:0}}
 .offen:not(.sofort) :is(#gruss,#titel,#satz,.knoepfe){animation:hoch .7s .55s cubic-bezier(.2,1.4,.4,1) backwards}.offen:not(.sofort) #titel{animation-delay:.3s}.offen:not(.sofort) .knoepfe{animation-delay:.85s}@keyframes hoch{from{transform:translateY(26px) scale(.8);opacity:0}}
@@ -93,14 +94,15 @@ body.wahl{background:#0d2540}
 #hinweis:not([hidden]),#zurueck:not([hidden]),#ton{animation:sanft .4s}@keyframes sanft{from{opacity:0}}
 @media(orientation:portrait){#pakete{--a:min(54vw,30svh,340px);flex-direction:column;gap:calc(var(--a)*.27);margin-top:4svh}.paket:nth-child(1){margin-right:24vw}.paket:nth-child(2){margin-left:24vw}
   #wahl::after{height:70%;bottom:-10%}#wald{bottom:54%;height:22%}}
-@media(max-height:520px) and (orientation:landscape){#spiel{padding:14px 18px;gap:6px}#faecher{height:31vh;min-height:0}#satz{margin-top:12px}.kuhhandel #titel{font-size:44px}.wizard #titel{font-size:32px}}
+@media(min-aspect-ratio:1/1){.knoepfe{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px}#zweites{margin:0;min-height:58px}#nochmal{margin:0 30%}}
+@media(max-height:520px) and (orientation:landscape){#nochmal{margin:0}#spiel{padding:14px 18px;gap:6px}#faecher{height:31vh;min-height:0}#satz{margin-top:12px}.knoepfe{display:flex;align-items:center;gap:14px}#zweites{margin:0}.kuhhandel #titel{font-size:44px}.wizard #titel{font-size:32px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}}
 </style>
 <link rel="modulepreload" href="geschenk/three.core.min.js"><link rel="modulepreload" href="geschenk/three.module.min.js"><link rel="modulepreload" href="geschenk/kern.js"><link rel="modulepreload" href="geschenk/ton.js"><link rel="modulepreload" href="geschenk/personen.js">
 </head>
 <body>
 <section id="wahl" hidden><svg id="wald" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><path id="t" d="M0-190 28-128H14L46-72H24L62 0H-62L-24-72H-46L-14-128H-28Z"/></defs><g fill="#1d456d" opacity=".75"><use href="#t" x="60" y="300"/><use href="#t" x="215" y="300" transform="translate(-43 -60) scale(1.2)"/><use href="#t" x="420" y="300"/><use href="#t" x="560" y="300" transform="translate(-112 -60) scale(1.2)"/><use href="#t" x="730" y="300"/><use href="#t" x="960" y="300" transform="translate(-192 -60) scale(1.2)"/><use href="#t" x="1130" y="300"/></g><g fill="#12304f"><use href="#t" x="-10" y="320"/><use href="#t" x="140" y="330"/><use href="#t" x="310" y="325"/><use href="#t" x="640" y="330"/><use href="#t" x="840" y="320"/><use href="#t" x="1050" y="330"/><use href="#t" x="1200" y="320"/></g></svg><h1 class="nur-vorlesen">Merry Christmas!</h1><div id="pakete"></div><canvas id="schnee" aria-hidden="true"></canvas></section>
-<main id="spiel" hidden><div><p id="gruss"></p><h1 id="titel"></h1></div><div id="faecher"></div><p id="satz"></p><div class="knoepfe"><a id="los" href="#">Play</a><button id="nochmal">Unwrap again</button></div></main>
+<main id="spiel" hidden><div><p id="gruss"></p><h1 id="titel"></h1></div><div id="faecher"></div><p id="satz"></p><div class="knoepfe"><a id="los" href="#">Play</a><a id="zweites" href="#" hidden><span aria-hidden="true">🎁</span> Open second present</a><button id="nochmal">Unwrap again</button></div></main>
 <div id="glut"></div><canvas id="buehne" aria-label="Wrapped present"></canvas><div id="blitz"></div>
 <div id="hinweis" hidden><b>Tap, tap, tap!</b><div id="fort"><i></i></div></div>
 <button id="ton" aria-pressed="true" aria-label="Turn sound off"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path class="an" d="M16.5 9a4.5 4.5 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="aus" d="m17 9.5 5 5m0-5-5 5"/></svg></button>

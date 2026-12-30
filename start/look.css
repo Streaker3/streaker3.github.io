@@ -1,0 +1,21 @@
+/* Feinschliff im App-Store-Stil. Zum Abschalten reicht es, die Zeile mit look.css in index.html zu löschen. */
+.karte{border-radius:24px;box-shadow:0 0 0 .5px #0002,0 10px 28px -8px #0005}
+.angesagt{padding-bottom:26px;margin-bottom:-20px}
+.karte .leiste{-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);box-shadow:inset 0 .5px #ffffff30}
+.wiz .leiste{background:#1a1350b8}.kuh .leiste{background:#5a2c0cc4}.hip .leiste{background:#211a26c4}#arbeit .leiste{background:#10151cb8}
+.leiste img,li img{border-radius:23%;box-shadow:0 0 0 .5px #0003,0 3px 10px -2px #0004}
+@supports(corner-shape:squircle){.leiste img,li img{border-radius:44%;corner-shape:squircle}}
+li+li a{border-top:0;position:relative}li+li a::before{content:"";position:absolute;top:0;left:82px;right:0;height:1px;background:var(--linie)}
+em{transition:background .2s,color .2s}
+/* Titelleiste, die beim Scrollen erscheint */
+.kopf{display:block!important;position:fixed;z-index:20;inset:0 0 auto;padding:calc(13px + env(safe-area-inset-top)) 20px 12px;text-align:center;font-weight:650;background:color-mix(in srgb,var(--bg) 74%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);border-bottom:.5px solid var(--linie);opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .2s,transform .2s}
+.kopf.da{opacity:1;transform:none}
+/* Handyrahmen */
+.bilder{padding-bottom:24px;margin-bottom:-14px}
+.bilder:not(.breit) img{box-sizing:content-box;width:calc(100% - 16px);margin:1px;border:7px solid #0b0b0d;border-radius:31px;box-shadow:0 0 0 1px #77777f,0 14px 26px -12px #0007}
+.bilder:not(.breit) figcaption,.breit figcaption{text-align:center}.bilder:not(.breit) figcaption{padding-top:12px}
+/* Laptoprahmen */
+.breit img{width:90%;margin:1px auto 0;box-sizing:border-box;border:solid #0b0b0d;border-width:8px 8px 10px;border-radius:14px 14px 0 0;aspect-ratio:auto;box-shadow:0 0 0 1px #77777f}
+.breit figcaption{padding-top:0}.breit figcaption::before{content:"";display:block;height:11px;margin:0 0 10px;border-radius:2px 2px 12px 12px;background:linear-gradient(90deg,#0000 43%,#0003 43% 57%,#0000 57%) 0 0/100% 4px no-repeat,linear-gradient(#e2e3e7,#a5a7ae);box-shadow:0 12px 18px -10px #0007}
+@media(prefers-color-scheme:dark){.breit figcaption::before{background:linear-gradient(90deg,#0000 43%,#0006 43% 57%,#0000 57%) 0 0/100% 4px no-repeat,linear-gradient(#8a8c93,#4c4e54)}.karte{box-shadow:0 0 0 .5px #fff3}}
+@media(min-width:900px){li+li a::before{left:98px}.angesagt{padding-bottom:6px;margin-bottom:0}}

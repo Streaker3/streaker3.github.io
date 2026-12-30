@@ -1,0 +1,21 @@
+/* Becher setzen auf der LED-Wand: Auf zwei Bahnen lehnt sich je ein Paar ueber die Linie. Gespielt und gemessen wird ohne die Show. */
+(function(){
+const M=GS.mal,{st,feder,mi,kl,fa,fm}=M,GO='#ffb01a',X0=420,CM=5.6,FI=1.02,BY=[316,650];
+/* Glied: zwei Kreise mit gemeinsamer Huelle */
+const glied=(x,a,b,r,q)=>{const w=Math.atan2(b[1]-a[1],b[0]-a[0]);x.beginPath();x.arc(a[0],a[1],r,w+Math.PI/2,w-Math.PI/2);x.arc(b[0],b[1],q,w-Math.PI/2,w+Math.PI/2);x.closePath();x.fill()};
+const dreh=(p,f,w)=>{const c=Math.cos(w),s=Math.sin(w),x=p[0]-f[0],y=p[1]-f[1];return[f[0]+x*c-y*s,f[1]+x*s+y*c]};
+function becher(x,X,Y,f,k=1,kipp=0,hell=0){x.save();x.translate(X,Y);x.scale(k,k);if(kipp){x.translate(0,-24);x.rotate(kipp);x.translate(0,24)}if(hell){x.shadowBlur=50*hell;x.shadowColor=f}const g=x.createLinearGradient(-26,0,26,0);g.addColorStop(0,fm(f,'#ffffff',.35));g.addColorStop(.4,f);g.addColorStop(1,fm(f,'#000000',.45));x.fillStyle=g;x.beginPath();x.moveTo(-27,-70);x.lineTo(27,-70);x.lineTo(19,0);x.lineTo(-19,0);x.closePath();x.fill();x.shadowBlur=0;x.fillStyle='rgba(255,255,255,.85)';M.rr(x,-31,-77,62,11,5);x.fill();x.fillStyle='rgba(0,0,0,.18)';x.fillRect(-24,-46,48,4);x.fillRect(-23,-38,46,4);x.restore()}
+/* Halter lehnt sich zurueck, Setzer weit nach vorn. Fussspitzen an der Linie */
+function paar(x,X,Y,f,t,i){const w=Math.sin(t*1.7+i*2)*.035,F=[-14,0],s=p=>dreh(p,F,w),h=[-118,0],q=p=>dreh(p,h,-w*.7),hell=fm(f,'#ffffff',.28),dk=fm(f,'#000000',.18);
+ const Hu=s([62,-92]),Sch=s([158,-152]),Ko=s([197,-178]),Kn=s([24,-52]),Kn2=s([14,-46]),hand=[60+Math.sin(t*1.7+i*2)*4,-170],vorn=s([262,-62]);
+ x.save();x.translate(X,Y);x.scale(FI,FI);x.shadowBlur=26;x.shadowColor=fa(f,.8);
+ /* Halter */const hh=q([-162,-104]),hs=q([-176,-190]),hk=q([-172,-228]);x.fillStyle=dk;glied(x,hh,q([-150,-52]),17,13);glied(x,q([-150,-52]),[-172,-6],13,9);glied(x,[-172,-5],[-150,-5],8,6);x.fillStyle=f;glied(x,hh,q([-132,-54]),17,13);glied(x,q([-132,-54]),[-106,-6],13,9);glied(x,[-106,-5],[-84,-5],8,6);glied(x,hh,hs,21,25);x.fillStyle=hell;x.beginPath();x.arc(hk[0],hk[1]-6,25,0,7);x.fill();
+ /* Setzer */x.fillStyle=dk;glied(x,Hu,Kn2,17,13);glied(x,Kn2,[-34,-6],13,9);glied(x,[-34,-5],[-14,-5],8,6);x.fillStyle=f;glied(x,Hu,Kn,18,13);glied(x,Kn,[-20,-6],13,9);glied(x,[-20,-5],[4,-5],8,6);glied(x,Hu,Sch,21,24);x.fillStyle=hell;x.beginPath();x.arc(Ko[0]+4,Ko[1]-2,25,0,7);x.fill();
+ /* Arme: hinten festgehalten, vorn der Becher */x.fillStyle=fm(f,'#ffffff',.14);const e=[(Sch[0]+hand[0])/2,(Sch[1]+hand[1])/2-2];glied(x,Sch,e,13,10);glied(x,e,hand,10,9);const e2=[(hs[0]+hand[0])/2,(hs[1]+hand[1])/2+5];glied(x,hs,e2,13,10);glied(x,e2,hand,10,9);x.fillStyle=hell;x.beginPath();x.arc(hand[0],hand[1],12,0,7);x.fill();x.fillStyle=fm(f,'#ffffff',.14);const el=[(Sch[0]+vorn[0])/2+6,(Sch[1]+vorn[1])/2-4];glied(x,Sch,el,13,10);glied(x,el,vorn,10,8);x.shadowBlur=0;becher(x,vorn[0]+18,vorn[1]+42,'#f4f1ea',.72,w*2);x.fillStyle=hell;x.beginPath();x.arc(vorn[0]+2,vorn[1]+8,10,0,7);x.fill();x.restore();return[X+hk[0]*FI,Y+hk[1]*FI,X+Ko[0]*FI,Y+Ko[1]*FI]}
+function bahn(x,Y,f,al,zahlen){x.save();const g=x.createLinearGradient(0,Y-10,0,Y+44);g.addColorStop(0,fa(f,.75));g.addColorStop(1,fa(f,.12));x.fillStyle=g;x.fillRect(-20,Y,1960,40);x.fillStyle='#ffffff';x.shadowBlur=30;x.shadowColor='#ffffff';x.fillRect(X0-6,Y-6,12,50);x.restore();if(zahlen)for(let c=10;c<=250;c+=10){const X=X0+c*CM,b=c%50===0;x.fillStyle=`rgba(255,255,255,${b?.9:.4})`;x.fillRect(X-1.5,Y,3,b?26:14);if(b)M.txt(x,String(c),X+30,Y+24,24,{al:.9})}}
+GS.wand.becher={show:()=>'',dran:s=>s.sieger??null,steht:s=>s.sieger==null?'Wer kommt weiter?':'Gewonnen!',
+ male(x,s,c,{t,seit}){const w=s.sieger??null,ts=seit('be-s',String(w));x.save();x.beginPath();x.rect(-20,-10,1960,714);x.clip();x.fillStyle='rgba(10,6,2,.5)';x.fillRect(-20,-10,1960,714);
+  for(const i of[0,1]){const T=M.TEAM[i],Y=BY[i],na=c.teams[i].name,sieg=w===i,cx=1390;x.save();if(w!==null&&!sieg)x.globalAlpha=1-.65*st(0,.4,ts);bahn(x,Y,T.f,1,false);paar(x,X0,Y,T.f,t,i);
+   M.t3(x,na,cx,Y-190,M.pass(na,sieg?110:96,760)*(sieg?1+.02*Math.sin(t*5):1),{u:sieg?GO:fm(T.f,'#ffffff',.25),se:sieg?'#7a3200':T.d,ne:sieg?GO:T.f,vx:960,vy:800});M.txt(x,sieg?'war weiter!':w===null?'So weit, wie ihr euch traut!':'',cx,Y-86,46,{al:.92,gl:18,gf:'#000000'});x.restore()}
+  x.restore()}};
+})();

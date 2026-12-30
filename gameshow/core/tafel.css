@@ -1,0 +1,50 @@
+/* Neue Spieloberflaeche (core/tafel.js). Alles liegt in .tf; Masse in rem wie bisher (Bild 160 x 90). */
+#tf{position:absolute;left:50%;top:50%;width:160rem;height:90rem;transform:translate(-50%,-50%);background:#04040c;overflow:hidden}
+#tf canvas{position:absolute;inset:0;width:100%;height:100%}
+#tfw{opacity:0}#tfw.da{opacity:1;transition:opacity .5s}
+#tv.neu{background:none}#tv.neu::before{display:none}
+.tf{--din:"DIN Condensed","Avenir Next Condensed",sans-serif;--titel:var(--din);--papier:rgba(7,8,24,.86);--tinte:#f5f7ff;--glas:rgba(6,7,22,.80);--rand:rgba(255,255,255,.22);--gold:#ffcf5a;--team-a:#ff3b2a;--team-b:#2f86ff;--akzent:#ffb01a;color:#fff;font-family:var(--din);font-weight:700;letter-spacing:.01em}
+.duo-tomate.tf{--hell:#ff5a45;--dunkel:#7a0a28}.duo-mango.tf{--hell:#ffb01a;--dunkel:#a83200}.duo-limette.tf{--hell:#b4e81e;--dunkel:#1c6414}.duo-minze.tf{--hell:#1fdba0;--dunkel:#00505c}.duo-himmel.tf{--hell:#2fb4ff;--dunkel:#1428a8}.duo-traube.tf{--hell:#9670ff;--dunkel:#34108c}.duo-kaugummi.tf{--hell:#ff7cc2;--dunkel:#960a62}
+/* LED-Wand: 160 x 55.5, darunter Buehne mit Pulten und Uhr */
+.tf.wand{left:0;top:1rem;width:160rem;height:55.5rem;overflow:hidden}
+.tf.wand::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.20) 0 .083rem,transparent .083rem .5rem),repeating-linear-gradient(90deg,rgba(0,0,0,.20) 0 .083rem,transparent .083rem .5rem)}
+/* 3D-Welt: das ganze Bild, unten die Punkte und die Uhr */
+.tf.welt{inset:0;width:160rem;height:90rem}
+.tf.welt.klein{background:radial-gradient(circle at 50% 40%,var(--dunkel),#04040c 75%)}
+/* Bausteine */
+.tf .t{text-transform:uppercase;line-height:.86;padding-top:.12em}
+.tf .gl{text-shadow:0 0 .35em var(--hell),0 0 .08em var(--hell)}
+.tf .schatten{text-shadow:0 .04em .25em rgba(0,0,0,.9)}
+.tf .glas{background:var(--glas);border:.22rem solid var(--rand);border-radius:1.6rem;box-shadow:inset 0 .2rem 0 rgba(255,255,255,.10),0 0 5rem rgba(0,0,0,.6)}
+.tf .leucht{background:linear-gradient(color-mix(in srgb,var(--hell) 86%,#fff),color-mix(in srgb,var(--hell) 70%,#000));color:#0b0a12;border-radius:1.2rem;box-shadow:0 0 3.4rem color-mix(in srgb,var(--hell) 60%,transparent),inset 0 .2rem 0 rgba(255,255,255,.55)}
+.tf .chip{display:inline-block;background:linear-gradient(color-mix(in srgb,var(--team) 90%,#fff),color-mix(in srgb,var(--team) 72%,#000));color:#fff;border-radius:.9rem;padding:.55em .6em .32em;line-height:.8;text-transform:uppercase;white-space:nowrap;box-shadow:0 0 2.6rem color-mix(in srgb,var(--team) 65%,transparent),inset 0 .18rem 0 rgba(255,255,255,.45)}
+.tf .schild{font-family:var(--din);border:0;text-shadow:none;border-radius:.9rem;padding:.55em .6em .32em;line-height:.8;background:linear-gradient(color-mix(in srgb,var(--team) 90%,#fff),color-mix(in srgb,var(--team) 72%,#000));box-shadow:0 0 2.6rem color-mix(in srgb,var(--team) 65%,transparent),inset 0 .18rem 0 rgba(255,255,255,.45)}
+.tf .auf{animation:tfauf .5s cubic-bezier(.2,.9,.25,1) both;animation-delay:var(--d,0s)}@keyframes tfauf{from{transform:translateY(5rem);opacity:0}}
+.tf .plopp{animation:tfplopp .55s cubic-bezier(.2,1.6,.4,1) both;animation-delay:var(--d,0s)}@keyframes tfplopp{from{transform:scale(0);opacity:0}}
+.tf .knallt{animation:tfknallt .42s cubic-bezier(.15,.9,.3,1) both;animation-delay:var(--d,0s)}@keyframes tfknallt{from{transform:scale(2.4);opacity:0;filter:brightness(4)}60%{opacity:1}}
+.tf .links{animation:tflinks .5s cubic-bezier(.2,.9,.25,1) both;animation-delay:var(--d,0s)}@keyframes tflinks{from{transform:translateX(-16rem);opacity:0}}
+.tf .rechts{animation:tfrechts .5s cubic-bezier(.2,.9,.25,1) both;animation-delay:var(--d,0s)}@keyframes tfrechts{from{transform:translateX(16rem);opacity:0}}
+.tf .puls{animation:tfpuls 1.1s ease-in-out infinite alternate}@keyframes tfpuls{to{filter:brightness(1.35);transform:scale(1.03)}}
+/* Punkte in den Welten */
+#tv .tf-stand{inset:auto 3rem 2.4rem 3rem;display:flex;justify-content:space-between;pointer-events:none}
+.tf-team{display:grid;grid-template-columns:auto auto;align-items:center;column-gap:1.8rem;min-width:30rem;padding:1.1rem 2.4rem .9rem;border-radius:1.6rem;color:#fff;font-family:"DIN Condensed","Avenir Next Condensed",sans-serif;font-weight:700;background:linear-gradient(color-mix(in srgb,var(--team) 88%,#fff),color-mix(in srgb,var(--team) 55%,#000));box-shadow:0 0 5rem color-mix(in srgb,var(--team) 55%,transparent),inset 0 .2rem 0 rgba(255,255,255,.5);transition:opacity .3s,filter .3s}
+#tv .tf-team{--team-a:#ff3b2a;--team-b:#2f86ff}.tf-team.matt{opacity:.45;filter:saturate(.6)}
+.tf-team b{grid-row:1/3;font-size:10rem;line-height:.8;padding-top:.13em}.tf-team span{text-transform:uppercase;line-height:.9;white-space:nowrap;align-self:end}.tf-team i{display:flex;gap:.6rem;align-self:start;margin-top:.5rem}.tf-team u{width:1.6rem;height:1.6rem;border-radius:50%;background:rgba(0,0,0,.4)}.tf-team u.an{background:#fff;box-shadow:0 0 1.4rem #fff}
+.tf-team em{font-style:normal;justify-self:start;font-size:2.6rem;line-height:.9;background:#ffcf5a;color:#2a1200;border-radius:2rem;padding:.55rem 1.4rem .2rem;text-transform:uppercase}
+.tf-team.tb{direction:rtl}.tf-team.tb>*{direction:ltr}
+#tv .tf-uhr{left:50%;bottom:2.4rem;transform:translateX(-50%);min-width:24rem;display:grid;justify-items:center;gap:.6rem;padding:1.4rem 2.6rem 1.4rem;border-radius:1.6rem;background:rgba(6,7,22,.82);border:.22rem solid rgba(255,255,255,.22);color:#fff;font-family:"DIN Condensed","Avenir Next Condensed",sans-serif;font-weight:700}
+.tf-uhr [data-uhr]{font-size:10rem;line-height:.78;padding-top:.13em;font-variant-numeric:tabular-nums}.tf-uhr:not(.kurz) .knapp{color:#ff5a45;text-shadow:0 0 3rem #ff3b2a}.tf-uhr [data-balken]{width:100%;min-width:19rem;height:.9rem;border-radius:1rem;background:rgba(255,255,255,.15);overflow:hidden}.tf-uhr [data-balken] i{display:block;height:100%;background:#fff;transform-origin:left;border-radius:1rem}
+#tv .tf-buzz{left:0;right:0;bottom:1rem;text-align:center;font:700 19rem/.8 "DIN Condensed","Avenir Next Condensed",sans-serif;text-transform:uppercase;color:#fff;--team-a:#ff3b2a;--team-b:#2f86ff;text-shadow:0 0 5rem var(--team),0 0 1.4rem var(--team),0 .6rem 0 color-mix(in srgb,var(--team) 60%,#000);padding-top:.12em}
+/* Rueckfall: altes Spielbild auf der Wand (eigene Spiele ohne neue Fassung) */
+.tf-alt{position:absolute;left:0;top:0;width:160rem;height:77rem;transform:translateX(22.3rem) scale(.721);transform-origin:0 0;--papier-2:#141833}
+.tf-alt .karte{border:.3rem solid var(--rand);box-shadow:0 0 4rem rgba(0,0,0,.6)}.tf-alt .umriss{color:#fff;-webkit-text-stroke:0;text-shadow:0 0 .3em var(--hell)}.tf-alt .knall>svg polygon{stroke:none}.tf-alt .uhr{box-shadow:none;border-width:.4rem}.tf-alt .mittel{font-family:var(--din)}
+
+.tf-bis{display:inline-block;color:#ffcf5a;margin-left:.3em;min-width:.55em;text-align:center}
+/* Farbecht: die gezeigte Farbe muss exakt der auf dem Handy entsprechen, deshalb dort kein LED-Raster */
+.tf.wand[data-key="w-farbecht"]::after{display:none}
+/* Proberunde: weisses Schild oben rechts, dazu "Probe" statt Punkten auf den Pulten */
+#tv .probe-marke{right:2.4rem;top:2.4rem;z-index:3;background:#fff;color:#0b0c18;font:700 4.6rem/.8 "DIN Condensed","Avenir Next Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:1.4rem 2.4rem .7rem;border-radius:.9rem;box-shadow:0 0 2.4rem rgba(255,255,255,.4),0 .6rem 2rem rgba(0,0,0,.6)}
+.tf-team.probe{grid-template-columns:1fr;row-gap:.9rem;padding:1.6rem 2.4rem 1.5rem}.tf-team.probe em{background:#fff;color:#0b0c18;font-size:3.4rem}.tf-team.probe.tb em{justify-self:start}
+/* Zwei Dumme in 3D hat oben rechts das Skalenende stehen: Schild dort in die Mitte */
+#tv .welt[data-key="w-doppelkopf"] .probe-marke,#tv .welt[data-key="w-doppelkopf"]~.probe-marke{right:auto;left:50%;transform:translateX(-50%)}
+.tf.voll{inset:0;width:160rem;height:90rem}

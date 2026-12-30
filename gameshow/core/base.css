@@ -1,0 +1,22 @@
+/* Design-System. Regeln dazu: design-handbuch.html */
+:root{
+  --tinte:#1d1238; --papier:#fff4dc; --papier-2:#f3e2bd;
+  --team-a:#ff4b3e; --team-b:#2f86ff; --richtig:#19b877; --falsch:#e2294b;
+  --titel:"Futura-CondensedExtraBold","Futura Condensed ExtraBold","Futura","Impact","Arial Narrow Bold",sans-serif;
+  --text:"Avenir Next","Avenir","Segoe UI",sans-serif;
+  --hell:#ffc02e; --dunkel:#c23e00;
+}
+.duo-tomate{--hell:#ff6a55;--dunkel:#8e1230}
+.duo-mango{--hell:#ffc02e;--dunkel:#b83a00}
+.duo-limette{--hell:#c9ee3f;--dunkel:#26691a}
+.duo-minze{--hell:#3fe0ae;--dunkel:#005a64}
+.duo-himmel{--hell:#4cc3ff;--dunkel:#1b2fa8}
+.duo-traube{--hell:#a98bff;--dunkel:#3b159c}
+.duo-kaugummi{--hell:#ff9bd0;--dunkel:#a3106f}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--text);color:var(--tinte);font-weight:600}
+button,input,select{font:inherit;color:inherit}
+.titel{font-family:var(--titel);font-weight:800;line-height:.92;text-transform:uppercase;letter-spacing:.005em}
+.icon svg{display:block;width:100%;height:100%;overflow:visible}
+.ta{--team:var(--team-a)} .tb{--team:var(--team-b)}
+[hidden]{display:none!important}

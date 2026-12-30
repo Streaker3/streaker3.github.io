@@ -1,0 +1,147 @@
+/* Regiepult: dunkles Studio, eine Akzentfarbe je Spiel, Rot gegen Blau. Farben wie core/tafel.css.
+   Der Host ueberschreibt hier die Farben aus base.css, die sich TV und Host teilen. */
+:root{--tinte:#eef0fb;--papier:#171a2b;--papier-2:#262a42;--team-a:#ff3b2a;--team-b:#2f86ff;--richtig:#1fd08a;--falsch:#ff4a5e;
+ --din:"DIN Condensed","Avenir Next Condensed","Arial Narrow",sans-serif;--titel:var(--din);--text:"Avenir Next","Avenir","Segoe UI",sans-serif;
+ --grund:#080912;--flaeche:#121422;--kante:#2a2e47;--leise:#a4a9c8;--gold:#ffcf5a;--fuss:80px;--pult:352px}
+.duo-tomate{--hell:#ff5a45;--dunkel:#7a0a28}.duo-mango{--hell:#ffb01a;--dunkel:#a83200}.duo-limette{--hell:#b4e81e;--dunkel:#1c6414}.duo-minze{--hell:#1fdba0;--dunkel:#00505c}.duo-himmel{--hell:#2fb4ff;--dunkel:#1428a8}.duo-traube{--hell:#a488ff;--dunkel:#34108c}.duo-kaugummi{--hell:#ff7cc2;--dunkel:#960a62}
+html{color-scheme:dark}
+body{background:var(--grund);color:var(--tinte);font-size:16px;line-height:1.4;font-weight:500;height:100vh;overflow:hidden;--akz:var(--hell)}
+#app{height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr) var(--fuss)}
+a{color:var(--tinte);text-underline-offset:3px}
+h1,h2{font-family:var(--din);font-weight:700;text-transform:uppercase;line-height:1;letter-spacing:.01em}
+h2{font-size:26px}h2 small,h3 small{font:500 14px/1 var(--text);color:var(--leise);text-transform:none;letter-spacing:0;margin-left:6px}
+h3{font-size:14px;font-weight:600;color:var(--leise);margin-bottom:6px}
+
+/* ---------- Kopf ---------- */
+header{display:grid;grid-template-columns:minmax(0,1fr) repeat(5,auto);gap:8px;align-items:center;padding:10px 20px 0;position:relative}
+.abend{display:flex;gap:5px;min-width:0;grid-column:1}
+.marke{font:700 26px/1 var(--din);text-transform:uppercase;color:var(--gold);padding-top:4px}
+.platz{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 0;height:34px;padding:3px 10px 0;border-radius:6px;background:var(--flaeche);color:var(--leise);font:700 16px/1 var(--din);text-transform:uppercase}
+.platz b{font-size:20px}.platz span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.platz.ta,.platz.tb{background:var(--team);color:#fff}.platz.ohne{text-decoration:line-through}
+.platz.dran{background:#0000;box-shadow:inset 0 0 0 2px var(--akz);color:#fff;flex-grow:1.6}.platz.dran b{color:var(--akz)}
+#uhrzeit{font:700 22px/1 var(--din);color:var(--leise);padding:4px 6px 0;font-variant-numeric:tabular-nums}
+.wo{grid-column:1/-1;display:flex;align-items:baseline;gap:18px;min-width:0;padding:4px 0 8px}
+.wo h1{font-size:38px;color:var(--akz);white-space:nowrap;padding-top:5px}
+.wert{color:var(--leise);white-space:nowrap}
+.schritte{list-style:none;display:flex;gap:6px;padding:0;margin-left:auto}
+.schritte li{font:700 18px/1 var(--din);text-transform:uppercase;color:#6d7294;padding:6px 10px 3px;border-radius:5px;white-space:nowrap}
+.schritte li.da{background:var(--akz);color:#0b0c16}
+
+/* ---------- Mitte ---------- */
+main{display:grid;grid-template-columns:minmax(0,1fr) var(--pult);gap:20px;padding:0 20px;min-height:0}
+#spiel{overflow:auto;display:grid;grid-auto-rows:max-content;/* sonst schrumpfen Kaesten mit overflow:hidden und liegen auf den Knoepfen */gap:12px;align-content:start;padding:2px 6px 14px 2px;scrollbar-width:thin;scrollbar-color:#3a3f5e #0000;font-size:17px}
+#spiel p{max-width:76ch}.hinweis{font-size:15px;color:var(--leise)}
+.kasten{background:var(--flaeche);border-radius:10px;padding:12px 16px;min-width:0}.kasten p+p{margin-top:4px}
+.zweispalt{display:grid;grid-template-columns:3fr 2fr;gap:12px;align-items:start}.zweispalt.gleich{grid-template-columns:1fr 1fr;align-items:stretch}
+.kasten h2{margin-bottom:10px}.kasten h3:not(:first-child){margin-top:14px}
+.wichtig{box-shadow:inset 0 0 0 2px var(--team,var(--gold))}.wichtig h3{color:#fff;font-size:18px}
+.lage{padding:18px 0 6px}.lage p{font-size:21px;line-height:1.4}.lage .gross{display:block;font:700 54px/1 var(--din);text-transform:uppercase;color:color-mix(in srgb,var(--team,#fff) 70%,#fff)}.lage .gross+p{margin-top:8px}
+.lese{font-size:25px;line-height:1.3}
+.reihe{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.reihe.zwischen{justify-content:space-between}
+.loesung{font-family:var(--din);font-size:52px;font-weight:700;line-height:1.05;color:#fff;background:linear-gradient(90deg,color-mix(in srgb,var(--akz) 26%,var(--flaeche)),var(--flaeche));border-radius:10px;padding:17px 18px 11px;overflow-wrap:anywhere}
+.loesung small{display:block;font:500 16px/1.4 var(--text);color:#d5d8ec;margin-top:5px;padding-bottom:3px}
+ol.regeln{padding-left:22px;display:grid;gap:5px;font-size:18px}ul.punkte{padding-left:18px;font-size:15px;color:#cdd0e6;display:grid;gap:3px}
+.sprech{padding:11px 16px;background:#0000;box-shadow:inset 0 0 0 1.5px var(--kante)}.sprech h3{color:var(--akz)}.sprech p{font-size:17px;line-height:1.38;max-width:none!important}
+.fertig{background:color-mix(in srgb,var(--richtig) 18%,var(--flaeche))}
+.leise .btn.mini,.btn.mini.leise{background:#0000;color:var(--leise)}.btn.mini.leise:hover{background:var(--papier-2);color:#fff}
+
+/* ---------- Knoepfe ---------- */
+.btn,#spiel button:not(.sp,.haupt){background:var(--papier-2);color:var(--tinte);border:0;box-shadow:inset 0 0 0 1px #3b4062;border-radius:8px;padding:10px 16px;font-weight:600;line-height:1.2;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.btn:hover,#spiel button:not(.sp,.haupt):hover{background:#343959}
+.btn:active,#spiel button:active{translate:0 1px}
+.btn:disabled,#spiel button:disabled{opacity:.36;pointer-events:none}
+.btn:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn.mini,#spiel .btn.mini{padding:6px 11px;font-size:14px;min-height:32px}
+.btn.gewaehlt,#spiel .btn.gewaehlt{background:var(--tinte);color:#0b0c16}
+.btn.ruf{background:var(--gold);color:#17110a;box-shadow:none}.btn.ruf:hover{background:#ffe08e}
+.btn.ta,.btn.tb,#spiel button.ta:not(.haupt),#spiel button.tb:not(.haupt){background:color-mix(in srgb,var(--team) 82%,#000);color:#fff;box-shadow:none}
+.btn.ta:hover,.btn.tb:hover,#spiel button.ta:not(.haupt):hover,#spiel button.tb:not(.haupt):hover{background:var(--team)}
+#spiel button.ja{background:#0d7f55;color:#fff;box-shadow:none}#spiel button.nein{background:#b3203a;color:#fff;box-shadow:none}
+.btn.matt{color:var(--leise)}
+[data-taste]::after{content:attr(data-taste);font:600 11.5px/1 var(--text);border:1px solid currentColor;border-radius:4px;padding:3px 5px;opacity:.65;white-space:nowrap}
+[data-taste="Escape"]::after{content:"Esc"}
+#spiel .haupt{border:0;border-radius:10px;background:var(--akz);color:#0b0c16;font:700 19px/1.2 var(--text);padding:12px 20px;cursor:pointer;display:inline-flex;align-items:center;gap:12px;justify-self:start;justify-content:center}
+#spiel .haupt:hover{background:color-mix(in srgb,var(--akz) 80%,#fff)}#spiel .haupt.ta,#spiel .haupt.tb{background:var(--team);color:#fff}
+/* Der Hauptknopf steht immer hier, egal welches Spiel */
+#spiel .haupt.steuer{position:fixed;left:20px;bottom:12px;width:min(46vw,620px);height:56px;font:700 25px/1 var(--din);text-transform:uppercase;letter-spacing:.02em;padding:4px 20px 0;z-index:3;white-space:nowrap;overflow:hidden}
+#spiel .haupt.steuer::after{translate:0 -2px;text-transform:none;letter-spacing:0}
+#spiel .haupt.steuer:disabled{opacity:1;background:var(--papier-2);color:var(--leise)}
+
+/* ---------- Leiste unten ---------- */
+footer{display:grid;grid-template-columns:min(46vw,620px) minmax(0,1fr) auto auto;gap:20px;align-items:center;padding:0 20px;border-top:1px solid var(--kante);background:#0c0e19}
+.wartet{height:56px;border-radius:10px;display:grid;place-items:center;font:700 22px/1 var(--din);text-transform:uppercase;color:var(--leise);box-shadow:inset 0 0 0 1.5px var(--kante);padding-top:4px}.hat-steuer .wartet{visibility:hidden}
+.danach{color:var(--leise);font-size:15px;line-height:1.3}
+.undo{min-width:210px;max-width:300px;height:56px;justify-content:space-between!important;text-align:left}.undo span{min-width:0}.undo small{display:block;font-size:13px;font-weight:500;color:var(--leise);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- Pult rechts ---------- */
+aside{display:grid;gap:10px;align-content:start;overflow:auto;scrollbar-width:none;min-height:0;padding-bottom:8px}
+.monitor iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000;pointer-events:none;box-shadow:0 0 0 2px var(--kante)}
+.monitor.aus iframe{box-shadow:0 0 0 2px var(--falsch)}
+.tally{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:5px;min-height:32px}.tally .btn{margin-left:auto}
+.lampe{width:10px;height:10px;border-radius:50%;background:var(--falsch);display:inline-block;flex:none}.lampe.an{background:var(--l,var(--richtig))}
+.teamkarten{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.team{background:linear-gradient(color-mix(in srgb,var(--team) 42%,var(--flaeche)),var(--flaeche) 72%);border-radius:10px;padding:9px 11px 10px;min-width:0;box-shadow:inset 0 3px 0 var(--team)}
+.team.gebuzzt{box-shadow:inset 0 0 0 3px #fff}.team .name{font:700 21px/1 var(--din);text-transform:uppercase;padding-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.team.mb .name::after{content:"Matchball";font-size:12px;background:var(--gold);color:#17110a;border-radius:3px;padding:3px 4px 1px;margin-left:6px;vertical-align:3px}
+.zahl{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:3px}.zahl b{font:700 56px/1 var(--din);height:48px;flex:1;text-align:center;font-variant-numeric:tabular-nums}
+.pm{width:36px;height:36px;border-radius:8px;border:0;background:rgba(255,255,255,.13);color:#fff;font:600 22px/1 var(--text);cursor:pointer;flex:none}.pm:hover{background:rgba(255,255,255,.24)}.pm:disabled{opacity:.3;pointer-events:none}
+.pm.scharf,.btn.scharf,#spiel .btn.scharf{background:var(--gold)!important;color:#17110a!important}
+.klein{font-size:13px;color:#d0d3ea;margin-bottom:6px}.klein b{font-size:15px;color:#fff}
+.person{display:flex;align-items:center;gap:7px;font-size:14.5px;line-height:1.5;min-width:0}.person span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.person em{font-style:normal;font-size:12.5px;color:#ff9aa5;margin-left:auto;white-space:nowrap}.person .lampe:not(.an){background:#4c5174}.person.weg .lampe{background:var(--falsch)}
+.kann{display:flex;flex-wrap:wrap;gap:3px;margin:2px 0 7px}.kann button{border:0;border-radius:5px;background:rgba(255,255,255,.07);color:var(--leise);font:500 13px/1.25 var(--text);padding:4px 7px;text-align:left;cursor:pointer}.kann button.an{background:color-mix(in srgb,var(--richtig) 30%,#0000);color:#fff}
+.uhrkasten{display:flex;align-items:center;gap:6px;background:var(--flaeche);border-radius:10px;padding:7px 9px}.uhrkasten b{font:700 40px/1 var(--din);min-width:60px;padding-top:7px;text-align:center;font-variant-numeric:tabular-nums}.uhrkasten b.knapp{color:var(--falsch)}.uhrkasten.steht{box-shadow:inset 0 0 0 2px var(--gold)}.uhrkasten .btn.mini{padding:6px 9px}
+.ende{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--leise)}.ende .reihe{flex:1;flex-wrap:nowrap;min-width:0}.ende>span{flex:0 0 100%}@media(max-height:800px){.ende{row-gap:3px}.ende>span{font-size:12.5px;line-height:1.1}.uhrkasten{padding:3px 9px}.uhrkasten b{font-size:32px;padding-top:4px}.person{line-height:1.3}.klein{margin-bottom:3px}.neben .btn.mini{padding:4px 7px;min-height:25px}}.ende .btn{display:block;flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.neben{gap:4px}.neben .btn.mini{padding:5px 8px;font-size:13px;min-height:28px}
+
+/* ---------- Bausteine der Spiele ---------- */
+.buzzer{background:var(--team);color:#fff;border-radius:10px;display:flex;align-items:center;gap:12px;font-size:24px;padding:10px 14px}.buzzer i{flex:1}.buzzer .sek{font:700 46px/1 var(--din);min-width:36px;text-align:center;padding-top:8px}#spiel .buzzer button.btn{background:rgba(0,0,0,.34);color:#fff;box-shadow:none}
+input[type=text],input[type=number]{border:0;box-shadow:inset 0 0 0 1.5px #474d74;border-radius:8px;padding:9px 11px;background:#0b0d18;color:#fff;min-width:0;width:100%}
+input:disabled{opacity:.6}::placeholder{color:#777da3}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:16px}.teams label{display:grid;gap:3px;margin-top:8px;font-size:14px;color:var(--leise)}.teams label:first-child{margin-top:0}.teams input{font-size:17px}.teams .ta input,.teams .tb input{box-shadow:inset 0 0 0 1.5px #474d74,inset 4px 0 0 var(--team)}
+#spiel table{color:var(--tinte);justify-self:start}
+.wahl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:9px}
+.wahl .sp{display:grid;grid-template-columns:58px 1fr;gap:12px;text-align:left;align-items:center;background:linear-gradient(100deg,var(--dunkel),color-mix(in srgb,var(--dunkel) 30%,var(--flaeche)));color:#fff;border:0;border-radius:10px;padding:9px 11px;cursor:pointer;min-width:0}
+.wahl .sp[aria-pressed=false]{filter:saturate(.35) brightness(.55)}.wahl .sp:hover{box-shadow:inset 0 0 0 2px var(--hell);filter:none}.wahl .sp.naechstes{box-shadow:inset 0 0 0 3px var(--hell)}.wahl .sp:disabled{cursor:default;opacity:.55}
+.wahl .sp b{font:700 21px/1 var(--din);text-transform:uppercase;display:block;padding-top:3px}.wahl .sp span{font-size:13.5px;line-height:1.3;display:block;margin-top:3px;color:#dcdff2}
+.icon{--papier:#fff4dc;--tinte:#1d1238}.wahl .icon{width:58px;height:58px}
+ol.plan{padding:0;list-style:none;display:grid;gap:5px}ol.plan li{display:flex;align-items:center;gap:10px;background:#1b1e31;border-radius:7px;padding:4px 6px 4px 12px;box-shadow:inset 4px 0 0 var(--hell)}ol.plan li>b{font:700 22px/1 var(--din);padding-top:4px;width:14px}ol.plan li>span{flex:1;min-width:0;font-weight:600}ol.plan em{font-style:normal;font-size:13px;color:var(--leise)}
+ul.pruef{list-style:none;padding:0;display:grid;gap:8px}ul.pruef li{display:flex;align-items:center;gap:10px}ul.pruef span{flex:1}ul.pruef .btn{padding:6px 11px;font-size:14px;white-space:nowrap}
+
+/* ---------- Fenster ueber allem ---------- */
+.schleier{position:fixed;inset:0;background:rgba(3,4,10,.62);z-index:10}.schleier.fr{z-index:12}
+.lade{position:fixed;top:0;right:0;bottom:0;width:min(690px,96vw);background:#10121f;z-index:11;overflow:auto;padding:20px 24px 28px;box-shadow:-20px 0 60px #000}.lade h2{font-size:34px}.lade h3{margin:20px 0 8px;color:#fff;font-size:17px}.lade .schliessen{position:absolute;right:20px;top:18px}
+.gesamt{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gesamt>div{display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--team) 30%,var(--flaeche));border-radius:10px;padding:9px 12px;font-weight:600}.gesamt span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gesamt b{font:700 40px/1 var(--din);min-width:38px;text-align:center;padding-top:7px}
+.zeilen{list-style:none;padding:0;display:grid;gap:5px}.zeilen li{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#181b2c;border-radius:8px;padding:5px 7px 5px 12px;min-height:44px}.zeilen li>b{font:700 22px/1 var(--din);width:16px;padding-top:4px}.zeilen li>span{flex:1;min-width:120px}.zeilen em{font-style:normal;color:var(--gold);font-size:14px}.waehler{flex-basis:100%;padding:6px 0 4px}
+.unten{margin-top:22px}
+.tasten{border-spacing:0 7px}.tasten td:first-child{padding-right:16px;white-space:nowrap}kbd{font:600 14px/1 var(--text);background:var(--papier-2);border-radius:5px;padding:5px 9px;display:inline-block}
+.frage{position:fixed;left:50%;top:32%;translate:-50% -30%;width:min(520px,92vw);background:#1a1d30;border-radius:14px;padding:24px 26px;z-index:13;box-shadow:0 24px 80px #000,inset 0 0 0 1px #474d74}.frage h2{font-size:32px}.frage p{margin:10px 0 20px;font-size:17px}
+.meldung{position:fixed;left:20px;bottom:98px;background:#eef0fb;color:#0b0c16;border-radius:9px;padding:11px 18px;font-weight:600;z-index:14;box-shadow:0 10px 40px #000}.meldung.schlecht{background:#ff4a5e;color:#fff}
+
+/* Wenig Hoehe (1280x720): in der Probe enger, damit Sprechzettel, Aufgabe und Liste ohne Scrollen passen */
+@media(max-height:819px){#spiel{gap:9px;font-size:16px}.loesung{font-size:46px;padding:14px 16px 8px}.ph-ueben .loesung{font-size:34px;padding:11px 16px 6px}.monitor iframe{width:300px}.loesung small{font-size:15px;margin-top:2px}.ph-ueben .sprech{padding:7px 14px}.ph-ueben .sprech h3{margin-bottom:2px}.ph-ueben .sprech p{font-size:15px;line-height:1.3;margin-top:2px}.ph-ueben .monitor{display:grid;grid-template-columns:256px minmax(0,1fr);gap:8px}.ph-ueben .tally{flex-wrap:wrap;align-content:start;margin-top:0}.ph-ueben .tally .btn{margin-left:0}.ph-ueben .monitor iframe{width:100%}.ph-ueben .kann{gap:3px;margin-bottom:4px}.ph-ueben .kann button{padding:2px 6px}#wwkarte{height:228px!important}.ph-ueben #am-v0 svg,.ph-ueben #am-v1 svg{height:84px}aside{gap:8px}#spiel>p{font-size:15px}.buzzer{padding:6px 12px}}
+
+/* Mehr Platz: groesseres Bild vom TV, groessere Zahlen */
+@media(min-height:820px) and (min-width:1360px){:root{--pult:420px;--fuss:88px}.loesung{font-size:62px}.loesung small{font-size:18px}.ph-ueben .loesung{font-size:50px}#spiel{gap:14px;font-size:18px}#spiel .haupt.steuer{bottom:15px}.zahl b{font-size:68px;height:58px}.pm{width:42px;height:42px}aside{gap:14px}.sprech p{font-size:18px}.uhrkasten b{font-size:52px;min-width:86px}.uhrkasten .btn.mini{padding:6px 12px}}
+@media(max-width:1000px){main{grid-template-columns:1fr 300px}.wo .wert{display:none}}
+
+.spalten2 ul.punkte{grid-template-columns:1fr 1fr;column-gap:34px;font-size:14px}
+/* Platz fuer die Umlautpunkte, wo abgeschnitten wird */
+.platz span{padding-top:6px;margin-top:-6px}.team .name{padding-top:9px;margin-top:-4px}#spiel .haupt.steuer{padding-top:6px}
+
+/* ---------- Nebenseiten: spots, songs, spiele, eigene ---------- */
+body:has(>.k){height:auto;min-height:100vh;overflow:auto;--akz:var(--gold)}
+.k h1{color:var(--gold);padding-top:6px}.k>p{color:#cdd0e6;max-width:78ch;margin-bottom:8px}.k h2{padding-top:3px}
+.k input:is([type=text],[type=number],:not([type])),.k textarea{background:var(--papier);color:var(--tinte)}.k ::placeholder{color:#8d93b5;opacity:1}
+.k a.btn.haupt{background:var(--hell,var(--gold));color:#0b0c16!important}.k button.btn.haupt{background:var(--gold);color:#0b0c16;box-shadow:none}
+
+/* ---------- Neustart, QR-Code, Showregeln ---------- */
+.btn.neustart{height:56px;padding:4px 12px;font-size:13px;line-height:1.2;text-align:center;background:#0000;color:#ff9aa5;box-shadow:inset 0 0 0 1px #6b2f3d}.btn.neustart:hover{background:#b3203a;color:#fff}
+footer{column-gap:12px}
+.frage.hart{box-shadow:0 24px 80px #000,inset 0 0 0 3px var(--falsch)}.frage.hart .reihe{flex-direction:row-reverse;justify-content:space-between}.frage.hart .ruf{background:#d3223f;color:#fff}.frage.hart .ruf:hover{background:#ff4a5e}
+.monitor .bild{position:relative}.qrbild{position:absolute;inset:0;border-radius:8px;background:#fff;color:#0b0c16;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding:9px;--papier:#fff;--tinte:#000}.qrbild>svg{height:100%;width:auto;aspect-ratio:1;min-height:0}.qrbild p{font-size:14px;line-height:1.35}.qrbild b{display:block;margin-bottom:4px}
+.qrkasten{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:#1b1e31}.qrkasten .qr{background:#fff;border-radius:8px;padding:8px;--papier:#fff;--tinte:#000}.qrkasten .qr svg{display:block;width:210px;height:210px}.ph-start .qrkasten{margin-top:12px}.ph-start .qrkasten .qr svg{width:150px;height:150px}.qrkasten .btn{margin-top:10px}.qrkasten .hinweis{overflow-wrap:anywhere}
+.sprech.gross{padding:16px 20px 18px}.sprech.gross h2{font-size:42px;margin:4px 0 8px;padding-top:5px}.sprech.gross p{font-size:22px;line-height:1.4}.sprech.gross p+p{margin-top:8px}
+.schrittliste{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+.platz:not(:has(span)){flex-grow:.5;justify-content:center;padding-inline:2px}
+/* Naechste Frage, nur fuer den Host. Klebt unten, auch wenn die Liste darueber lang ist */.kommt{position:sticky;bottom:-14px;z-index:2;display:flex;align-items:center;gap:14px;background:#171a2b;box-shadow:inset 0 0 0 1px #3b4062,0 -14px 18px -6px #0b0c16;border-radius:10px;padding:10px 14px;min-width:0}.kommt>span{flex:none;font-size:14px;color:var(--leise)}.kommt>div{flex:1;min-width:0}.kommt b{font-size:19px}.kommt small{display:block;font-size:14px;line-height:1.3;color:var(--leise);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

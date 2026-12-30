@@ -1,0 +1,30 @@
+/* Startseite und Rahmen des grossen Bildschirms */
+:root{--gold:#ffcf5a;--leise:#aab0d0;--din:"DIN Condensed","Barlow Condensed",sans-serif}
+html{background:#080912}html.seite body{margin:0;color:#f2f3fc;background:#080912;font:500 19px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif;overflow-x:hidden;overflow-y:auto;height:auto;min-height:100vh}
+.nurvorlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden]{display:none!important}
+#start h2{font:700 44px/1 var(--din);text-transform:uppercase;margin:0 0 18px;color:var(--gold)}
+/* Das Studio ist schon das Titelbild, der Name haengt dort als Schild */
+.held{position:relative;min-height:min(100vh,64vw);display:grid;align-items:end;background:linear-gradient(#0000 62%,#080912d0 80%,#080912 97%),url(bilder/buehne-paar.jpg) center 0/cover}
+.worte{padding:0 6vw 5vh;display:grid;gap:22px;justify-items:center;text-align:center}.satz{font-size:clamp(21px,2vw,30px);line-height:1.3;margin:0;max-width:34ch;text-wrap:balance;color:#fff;font-weight:600;text-shadow:0 2px 14px #000}
+.gross{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.los,.zwei{font:700 30px/1 var(--din);text-transform:uppercase;border:0;border-radius:12px;padding:20px 34px 14px;cursor:pointer}.los{background:var(--gold);color:#17110a}.los:hover{background:#ffe08e}.zwei{background:#1b1e33;color:#fff}.zwei:hover{background:#2a2e4c}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.klein label{display:block;margin-bottom:8px}.klein div{display:flex;gap:10px;justify-content:center}.klein .los{padding:16px 20px 10px;font-size:27px}.klein input{min-width:0;width:4.4em;box-sizing:border-box;font:700 34px/1 var(--din);letter-spacing:.12em;text-transform:uppercase;text-align:center;border:2px solid #444a72;border-radius:12px;background:#0e1020;color:#fff;padding:14px 6px 8px}
+.ablauf,.braucht,.spiele,footer{max-width:1180px;margin:0 auto;padding:7vh 6vw 0}
+.ablauf ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:34px;counter-reset:n}.ablauf li{counter-increment:n;border-top:4px solid var(--gold);padding-top:14px}.ablauf li:nth-child(2){border-color:#ff3b2a}.ablauf li:nth-child(3){border-color:#2f86ff}
+.ablauf b{font:700 31px/1.05 var(--din);text-transform:uppercase}.ablauf b::before{content:counter(n) ". "}.ablauf p{margin:6px 0 0;color:#cfd3ea}
+.braucht{display:grid;grid-template-columns:1.2fr 1fr;gap:50px}.braucht ul{margin:0;padding:0 0 0 20px;display:grid;gap:7px}.braucht p{color:var(--leise);margin:14px 0 0}
+#liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}#liste div{background:color-mix(in srgb,var(--f) 24%,#0d0f1c);border-radius:12px;padding:16px 18px 13px}#liste b{display:block;font:700 28px/1 var(--din);text-transform:uppercase;color:color-mix(in srgb,var(--f) 65%,#fff)}#liste span{font-size:16px;line-height:1.35;display:block;margin-top:5px;color:#d9dcf0}
+footer{padding-bottom:7vh}footer a{color:var(--leise)}
+@media(max-width:800px){.ablauf ol,.braucht{grid-template-columns:1fr}.held{min-height:86svh;background-size:auto 62%,auto 62%;background:linear-gradient(#0000 34%,#080912 58%),url(bilder/buehne-paar.jpg) center top/auto 60% no-repeat}}
+/* Grosser Bildschirm */
+html.an body{overflow:hidden;height:100vh}#buehne{position:fixed;inset:0;background:#000;z-index:5}#show{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+html.still body,html.still body *{cursor:none!important}
+#balken{position:absolute;left:0;right:0;top:0;background:#ff4a5e;color:#fff;font:700 2.4vw/1 var(--din);text-transform:uppercase;text-align:center;padding:1.3vw 1vw .8vw}
+#karte{position:absolute;right:2vw;bottom:2vw;display:flex;gap:1.5vw;align-items:center;background:#0b0d1a;border-radius:1.1vw;padding:1.1vw 1.8vw 1.1vw 1.1vw;box-shadow:0 0 0 .2vw var(--gold),0 1vw 4vw #000a;max-width:40vw}
+#karte .qr{width:11vw;background:#fff;border-radius:.6vw;padding:.6vw;flex:none;--papier:#fff;--tinte:#000}#karte .qr svg{display:block;width:100%;height:auto}
+#karte b{display:block;font:700 2.7vw/1 var(--din);text-transform:uppercase;color:var(--gold)}#karte p{font-size:1.35vw;line-height:1.3;margin:.4vw 0 0}#karte .code{font:700 3vw/1 var(--din);letter-spacing:.12em;margin-top:.8vw}
+#vollbild{position:absolute;right:20px;top:20px;font:600 16px/1 "Avenir Next",system-ui,sans-serif;background:#0b0d1add;color:#fff;border:1px solid #fff5;border-radius:9px;padding:12px 16px;cursor:pointer}
+.mitte{position:absolute;inset:0;background:#080912f2;display:grid;place-content:center;justify-items:center;gap:24px;text-align:center}.mitte h2{font:700 6vw/1 var(--din);text-transform:uppercase;color:var(--gold);margin:0}.mitte p{font-size:1.7vw;margin:0;max-width:40ch}
+#trailer{border:0;background:#000;color:#fff;padding:0;border-radius:14px;width:min(92vw,1280px);overflow:hidden}#trailer::backdrop{background:#000c}#trailer video{display:block;width:100%;aspect-ratio:16/9}#trailer button{position:absolute;right:12px;top:12px;font:600 16px/1 system-ui;background:#0009;color:#fff;border:1px solid #fff6;border-radius:9px;padding:11px 15px;cursor:pointer}

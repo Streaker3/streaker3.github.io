@@ -1,0 +1,12 @@
+/* Begruessung und Regeln des ganzen Abends, direkt nach dem Intro (Phase "willkommen", ev.wk = Schritt, 0 = Begruessung).
+   Texte zum Vorlesen fuer den Host; gemalt wird das auf dem Bildschirm in core/tafel-willkommen.js nach id. Die Zahlen richten sich nach der Zahl der Spiele. */
+GS.showregeln=ev=>{const n=ev.auswahl.length,summe=n*(n+1)/2,sicher=Math.floor(summe/2)+1,paar=i=>ev.teams[i].spieler.map(s=>s.trim()).filter(Boolean).join(' und '),wer=i=>paar(i)?`${paar(i)} als „${ev.teams[i].name}“`:`„${ev.teams[i].name}“`;
+ return Object.assign([
+  {id:'hallo',titel:'Begrüßung',sag:['Willkommen bei „Schlag das Paar“!','Das Bild vom Ende des Intros bleibt stehen, bis du weitermachst. Begrüß in Ruhe alle.']},
+  {id:'paare',titel:'Zwei Paare, ein Abend',sag:[`Heute spielen ${wer(0)} gegen ${wer(1)}.`,`Ihr spielt ${n} ${n===1?'Spiel':'Spiele'}, immer als Paar. Am Ende gewinnt ein Paar den Abend.`]},
+  {id:'punkte',titel:'Jedes Spiel zählt mehr',sag:[`Spiel 1 bringt einen Punkt, Spiel 2 zwei Punkte${n>2?`, und so weiter bis Spiel ${n} mit ${n} Punkten`:''}.`,'Wer ein Spiel gewinnt, bekommt alle Punkte davon. Das andere Paar geht leer aus.','Wer hinten liegt, kann also bis zum Schluss noch aufholen.']},
+  ...(ev.wahlArt!=='plan'&&n>1?[{id:'wahl',titel:'Der Gewinner sucht aus',sag:['Wer ein Spiel gewinnt, sucht das nächste aus. Alle Spiele stehen auf dem Bildschirm und auf dem Handy.','Aber Achtung: Wer sein Lieblingsspiel früh nimmt, bekommt nur wenige Punkte dafür.',...((ev.pool?.length||0)>n?[`Es gibt mehr Spiele, als wir heute schaffen. Was ${n} Runden lang keiner nimmt, fällt weg.`]:[])]}]:[]),
+  {id:'ablauf',titel:'So läuft jedes Spiel',sag:['Zuerst erkläre ich euch die Regeln.','Dann probt ihr einmal. Die Probe zählt nicht, fragt da alles, was unklar ist.','Danach wird es ernst, und jeder Punkt zählt.']},
+  ...(ev.handyUrl?[{id:'handy',titel:'Dein Handy ist dein Buzzer',sag:['Lasst die Seite auf dem Handy die ganze Zeit offen.','Erst drücken, dann antworten. Wer drückt, muss sofort etwas sagen.','Schaut nicht auf die Handys vom anderen Paar.']}]:[]),
+  {id:'schluss',titel:'So gewinnt ihr den Abend',sag:[`Insgesamt gibt es ${summe} ${summe===1?'Punkt':'Punkte'}. Wer ${sicher} hat, ist nicht mehr einzuholen.`,'Kann ein Paar mit dem nächsten Spiel gewinnen, hat es Matchball.','Steht es am Ende gleich, entscheidet eine Schätzfrage. Und wenn ihr euch streitet, entscheide ich.']}
+ ],{n,summe,sicher})};

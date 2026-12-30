@@ -1,0 +1,5 @@
+/* kalkon: gezeichneter Film aus dev/zeichentrick (kalkon.html, ausgeben.mjs). Schrift und Tafel sind mitgezeichnet, hier stehen nur Zeiten und Stimmen. */
+SPOT({name:'kalkon',flach:true,dauer:48,fassung:'neu',film:'vorschau/film/kalkon.mp4',
+ worte:[[1.2,4.85,'Tja. Alles verkalkt. Da ist nichts mehr zu machen.',{id:1,v:'tech',y:-300,g:10}],[5.3,7.95,'Nehmen Sie Kalkon. Damit lebt die Maschine länger.',{id:2,v:'tech',y:-300,g:10}],[8.3,9.5,'Länger als was?',{id:3,v:'frau',y:-300,g:10}],[11,11.7,'Tja.',{id:4,v:'tech',y:-300,g:10}],[41.4,44.1,'Waschmaschinen leben länger mit Kalkon.',{id:5,v:'erz',y:-300,g:10}],[44.95,46.2,'Länger als du.',{id:6,v:'erz',y:-300,g:10}]],
+ /* nur falls der Film fehlt */
+ szenen:[[48,()=>{X.fillStyle='#ffffff';X.fillRect(0,0,W,H);X.fillStyle='#5b2a86';X.textAlign='center';X.font='900 200px "Avenir Next",sans-serif';X.fillText('KALKON',960,470);X.fillStyle='#35302f';X.font='600 84px "Avenir Next",sans-serif';X.fillText('Waschmaschinen leben länger mit Kalkon.',960,650);X.fillText('Länger als du.',960,780)}]]});

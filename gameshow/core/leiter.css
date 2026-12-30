@@ -1,0 +1,49 @@
+/* Handy der Spielleitung. Baut auf core/host.css auf, alles eine Spalte, grosse Knoepfe fuer den Daumen */
+html,body{height:100%;overscroll-behavior:none}
+body{height:100dvh;font-size:17px;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;touch-action:manipulation}
+#pult{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:radial-gradient(130% 40% at 50% 0,color-mix(in srgb,var(--akz) 20%,#0000),#0000 75%),var(--grund)}
+#pult header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left))}
+#pult header h1{font-size:30px;color:var(--akz);padding-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pult header .rechts{display:flex;gap:8px;grid-row:1/3;grid-column:2}#pult header .btn{min-height:44px;padding:6px 14px;font-size:16px}
+#pult header .stand{display:flex;gap:6px;align-items:center;min-width:0;font:700 17px/1 var(--din);text-transform:uppercase}
+#pult .stand span{display:flex;gap:7px;align-items:center;min-width:0;background:color-mix(in srgb,var(--team) 78%,#000);border-radius:6px;padding:5px 8px 2px;color:#fff}#pult .stand span i{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-top:4px;margin-top:-4px}#pult .stand b{font-size:21px}
+#pult main{display:block;overflow-y:auto;overflow-x:hidden;padding:4px max(16px,env(safe-area-inset-right)) 18px max(16px,env(safe-area-inset-left));-webkit-overflow-scrolling:touch}
+#dran{background:var(--akz);color:#0b0c16;border-radius:14px;padding:12px 16px 13px;font-weight:600;font-size:19px;line-height:1.32;margin-bottom:14px}#dran b{display:block;font:700 15px/1 var(--din);text-transform:uppercase;letter-spacing:.04em;opacity:.7;margin-bottom:4px;padding-top:2px}
+#spiel{display:grid;grid-template-columns:minmax(0,1fr);gap:13px;overflow:visible;padding:0;font-size:17px}
+#spiel .zweispalt,.lade .teams,#blatt .teamkarten{grid-template-columns:minmax(0,1fr)}#spiel .teams{gap:10px}
+#spiel .loesung{font-size:40px;padding:14px 15px 9px}#spiel .loesung small{font-size:16px}#spiel .loesung small:empty{display:none}
+#spiel ol.regeln{font-size:20px;line-height:1.38;gap:10px;padding-left:26px}#spiel .sprech p{font-size:20px;line-height:1.4}#spiel .sprech p+p{margin-top:10px}.sprech.gross h2{font-size:32px}.sprech.gross p{font-size:22px}
+#spiel .reihe{gap:10px}#spiel .reihe>button,#spiel .reihe>.btn{flex:1 1 40%;min-height:54px;font-size:18px;padding:8px 12px}#spiel .reihe>.btn.mini,#spiel .reihe>button.mini{flex:0 1 auto;min-height:44px;font-size:16px;padding:8px 13px}
+#spiel button:not(.sp,.haupt){border-radius:11px}#spiel .kasten .reihe+.reihe{margin-top:11px}#spiel .reihe>div:not([style*=center]){flex:1 1 40%}#spiel .reihe>div svg{width:100%;height:auto;display:block}#spiel .reihe>button[data-act=falsch]{background:var(--papier-2);color:var(--tinte);box-shadow:inset 0 0 0 2px var(--team,var(--kante))}#spiel .haupt{border-radius:11px;justify-self:stretch}
+#spiel .wahl{grid-template-columns:minmax(0,1fr)}.wahl .sp{padding:11px 13px}.wahl .sp b{font-size:24px}.wahl .sp span{font-size:15.5px}
+#spiel .schrittliste{display:none}.kommt{position:static;box-shadow:none;background:var(--flaeche);flex-wrap:wrap}.kommt>span{flex-basis:100%}
+#spiel input[type=text],#ueber input[type=text]{font-size:20px;min-height:50px}#spiel label.reihe{flex:1 1 100%}
+#spiel img{max-width:100%}#spiel table{max-width:100%}
+.person{font-size:18px;padding:5px 0}
+.buzzer{flex-wrap:wrap}#spiel .buzzer button{flex:1 1 40%;min-height:62px;font-size:21px}#spiel .buzzer button.btn.mini{min-height:44px;font-size:16px}.buzzer i{display:none}.buzzer>span{flex:1}
+[data-taste]::after{content:none!important}
+.gelesen #spiel .sprech{order:9}#pult .stand small{font:500 14px/1 var(--text);color:var(--leise);text-transform:none;white-space:nowrap}
+#spiel .qrkasten{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}#spiel .qrkasten .qr{width:min(62vw,250px)}#spiel .qrkasten .code{font:700 44px/1 var(--din);letter-spacing:.14em;padding-top:8px}
+/* Einrichten */
+.punkteleiste{list-style:none;padding:0;display:flex;gap:7px}.punkteleiste li{height:6px;border-radius:3px;flex:1;background:var(--kante)}.punkteleiste .war{background:color-mix(in srgb,var(--gold) 55%,var(--kante))}.punkteleiste .da{background:var(--gold)}
+#spiel>h2{font-size:38px;padding-top:6px}
+.wahlliste{display:grid;gap:10px}#spiel .wahlliste button{display:block;text-align:left;padding:15px 17px 13px;min-height:70px}.wahlliste b{display:block;font:700 27px/1 var(--din);text-transform:uppercase;padding-top:3px}.wahlliste span{font-size:16px;font-weight:500;color:var(--leise)}#spiel .wahlliste .an{background:var(--gold);color:#17110a;box-shadow:none}.wahlliste .an span{color:#4a3400}
+/* Fuss: immer derselbe grosse Knopf */
+#pult footer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:stretch;padding:10px max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:#0c0e19;border-top:1px solid var(--kante)}
+#weiter{border:0;border-radius:14px;min-height:68px;background:var(--akz);color:#0b0c16;font:700 27px/1.02 var(--din);text-transform:uppercase;padding:9px 12px 5px;cursor:pointer;transition:opacity .15s,transform .05s;text-wrap:balance;min-width:0;overflow-wrap:anywhere}#weiter.lang{font-size:22px}#weiter:active{transform:translateY(2px)}#weiter.ta,#weiter.tb{background:var(--team);color:#fff}#weiter.ruhig{background:color-mix(in srgb,var(--akz) 20%,#0c0e19);color:color-mix(in srgb,var(--akz) 60%,#fff);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--akz) 45%,#0000)}#weiter:disabled{box-shadow:none;background:var(--papier-2);color:var(--leise)}#weiter.warte{opacity:.45}
+.wartet.gross{min-height:68px;border-radius:14px;height:auto;text-align:center;padding:9px 10px 5px;font-size:21px}
+#zurueck{min-height:68px;border-radius:14px;padding:6px 13px;font-size:15px;color:var(--leise);background:#0000}
+.t-uhr{font:700 34px/1 var(--din);padding-top:6px;font-variant-numeric:tabular-nums;color:#fff}.t-uhr.knapp{color:var(--falsch)}
+#uhrband{display:flex;align-items:center;gap:8px;grid-column:1/-1}#uhrband .btn{min-height:44px}#uhrband b{font:700 38px/1 var(--din);padding-top:7px;min-width:74px;text-align:center;font-variant-numeric:tabular-nums}#uhrband b.knapp{color:var(--falsch)}#uhrband .btn:last-child{margin-left:0}#uhrband .fuell{flex:1}
+/* Mehr: Punkte, Sieger, Schaetzfrage, QR-Code */
+#blatt{position:fixed;inset:0;z-index:9;background:rgba(3,4,10,.66);display:grid;align-items:end}#blatt[hidden]{display:none}
+#blatt>div{background:#10121f;border-radius:20px 20px 0 0;max-height:88dvh;overflow:auto;padding:16px max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:grid;gap:14px;box-shadow:0 -20px 60px #000}
+#blatt h2{font-size:32px;padding-top:4px}#blatt .btn{min-height:50px;font-size:17px}#blatt .btn.mini{min-height:48px;font-size:16px;padding:8px 14px}#blatt .neben{gap:9px}#blatt .neben .btn.mini{flex:1 1 45%;background:var(--papier-2);color:var(--tinte)}#blatt aside{display:grid;gap:12px;overflow:visible;padding:0}#blatt .pm{width:52px;height:52px;font-size:28px}#blatt .person{padding:2px 0;font-size:16px}#blatt .uhrkasten{display:none}#blatt .kann button{padding:8px 11px;font-size:15px}
+#blatt .zeile{display:flex;gap:9px}#blatt .zeile .btn{flex:1}#blatt .ende .reihe{flex:1 1 100%}
+/* Fenster vom grossen Bildschirm */
+.lade{width:100%;padding:max(18px,env(safe-area-inset-top)) 16px 30px}.lade .schliessen{top:max(14px,env(safe-area-inset-top));min-height:44px;right:16px}.lade .btn{min-height:44px}.gesamt{grid-template-columns:minmax(0,1fr)}.gesamt .pm{width:50px;height:50px}.lade ul.punkte,.lade ol.regeln{font-size:17px;gap:8px}.lade .zeilen li>span{flex-basis:70%}
+.frage{top:50%;translate:-50% -50%}.frage .btn{min-height:54px;flex:1}
+.meldung{left:16px;right:16px;bottom:118px}
+#netz{position:fixed;left:0;right:0;top:0;padding:max(10px,env(safe-area-inset-top)) 16px 10px;background:var(--falsch);color:#fff;text-align:center;font-weight:600;z-index:30}
+.voll{display:grid;gap:18px;padding-top:12vh;text-align:center;justify-items:center}.voll h1{font-size:44px;color:var(--gold)}
+@media(min-width:760px){#pult main>*,#fuss>*,#kopf{max-width:none}#spiel .wahl{grid-template-columns:1fr 1fr}}

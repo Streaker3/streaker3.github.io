@@ -1,0 +1,60 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Matchball und Siegerehrung</title><link rel="icon" href="data:,"><style>html{background:#000;height:100%;overflow:hidden}*{box-sizing:border-box;margin:0}body{height:100%;display:grid;place-items:center}canvas{width:min(100vw,177.78vh);height:min(56.25vw,100vh);display:block}</style></head><body>
+<script src="lib/three.js"></script><script src="ton/klaenge.js"></script><script src="core/studio.js"></script><script>
+/* ?v=matchball&team=0|1|2 (2 = beide)   ?v=sieg&team=0|1   dazu ta, tb (Teamnamen), pa, pb (Punkte), paar (Namen auf dem Sockel)
+   Leertaste oder Nachricht "los" startet, ?t= springt in den Endzustand, ?stand= haelt ein Standbild. Zeiten muessen zu dev/show-ton.mjs passen. */
+const SIEG=Q.get('v')==='sieg',TEAM=+(Q.get('team')||0),KNALL=SIEG?8.2:5.6,PA=[+(Q.get('pa')??17),+(Q.get('pb')??11)];
+const GOLD={innen:'#7a4408',aussen:'#160900',strahl:'#ffb52e',akzent:'#ffe9b0',l1:'#ffbe4a',l2:'#fff4e0',l3:'#c77a12',oben:'#fffdf2',unten:'#ffb52e',neon:'#ffb02e',ballon:'#ffb02e',nebel:'#4a2c08',rand:'#ffb02e'},SF=WELT[3].p[TEAM===1?4:0];
+baueTitel(SIEG?(Q.get(TEAM?'tb':'ta')||(TEAM?'Team Blau':'Team Rot')):'Matchball');for(const k in F)F[k].set(GOLD[k]);ba.visible=false;if(SIEG)BU.forEach(g=>g.ziel.y+=titel.zeilen>1?.95:1.25);
+const gold=new T.MeshPhysicalMaterial({color:'#ffd873',metalness:1,roughness:.16,clearcoat:.8,envMapIntensity:7,emissive:'#7a5600',emissiveIntensity:.1}),naht=new T.MeshStandardMaterial({color:'#5a3000',metalness:.8,roughness:.4});
+/* ---------- Der goldene Ball ---------- */
+const ball=new T.Group();s.add(ball);M(new T.SphereGeometry(1,64,40),gold,0,0,0,ball);for(const[a,b,c]of[[0,0,0],[PI/2,0,0],[0,PI/2,0]]){const r=M(new T.TorusGeometry(1.002,.022,8,100),naht,0,0,0,ball);r.rotation.set(a,b,c)}for(const x of[-.55,.55]){const r=M(new T.TorusGeometry(Math.sqrt(1-x*x*.98),.022,8,100),naht,x,0,0,ball);r.rotation.y=PI/2}
+const schein=new T.PointLight('#ffe2a4',0,16);s.add(schein);
+/* ---------- Der Pokal: Kelch, zwei Henkel, Sockel mit den Namen, obendrauf der Matchball ---------- */
+const pokal=new T.Group();s.add(pokal);pokal.visible=SIEG;
+if(SIEG){const pr=[[0,.0],[.62,0],[.62,.12],[.34,.24],[.17,.5],[.14,.86],[.24,1.0],[.24,1.1],[.16,1.18],[.42,1.36],[.86,1.8],[1.06,2.4],[1.12,3.0],[1.2,3.06],[1.2,3.14],[1.08,3.14],[1.0,2.6],[.6,1.7],[0,1.5]].map(p=>new T.Vector2(...p)),kv=new T.SplineCurve(pr.slice(8,13));M(new T.LatheGeometry([...pr.slice(0,8),...kv.getPoints(30),...pr.slice(13)],96),gold,0,.9,0,pokal);
+ for(const q of[-1,1]){const k=new T.CatmullRomCurve3([V3(q*1.05,3.65,0),V3(q*1.75,3.8,0),V3(q*2.0,3.2,0),V3(q*1.6,2.5,0),V3(q*.72,2.42,0)]);M(new T.TubeGeometry(k,60,.1,14),gold,0,0,0,pokal)}
+ const paar=(Q.get('paar')||'').toUpperCase(),sch=tex(lw(2048,256,x=>{x.fillStyle='#120b04';x.fillRect(0,0,2048,256);x.fillStyle='#ffd27a';x.textAlign='center';x.textBaseline='middle';x.font='700 170px "DIN Condensed","Avenir Next Condensed",Impact,sans-serif';x.letterSpacing='10px';for(const p of[512,1536])x.fillText(paar||'SCHLAG DAS PAAR',p,142,900)}));sch.wrapS=T.RepeatWrapping;
+ M(new T.CylinderGeometry(1.1,1.22,.9,72,1,false),lack,0,.45,0,pokal);const b=M(new T.CylinderGeometry(1.125,1.2,.5,72,1,true),new T.MeshBasicMaterial({map:sch,toneMapped:false}),0,.45,0,pokal);b.material.color.setScalar(1.1);for(const y of[.14,.76]){const o=M(new T.TorusGeometry(y>.5?1.15:1.21,.03,10,120),gold,0,y,0,pokal);o.rotation.x=PI/2}}
+const zuckt=(t,a)=>Math.exp(-Math.max(0,t-a)*5)*(t>=a),e3=x=>1-Math.pow(1-kl(x),3),hin=(a,b,x)=>a+(b-a)*x;
+/* ---------- Matchball: Absprungpunkte, die Hoehe faellt, zuletzt liegt der Ball auf dem Pult des Teams ---------- */
+const TIPP=[.7,1.75,2.7,3.5,4.15,4.65],PX=TEAM===2?0:TEAM?5.6:-5.6,wegB=[[-PX*.9,-4],[-PX*.45,-2.4],[0,-1],[PX*.3,.2],[PX*.55,1],[PX*.8,1.4]],R_=.95,BO=.5+R_;
+function ballOrt(t){const n=TIPP.length;if(t<TIPP[0]){const u=t/TIPP[0];return[wegB[0][0],BO+(1-u*u)*11,wegB[0][1]]}
+ for(let i=0;i<n;i++){const a=TIPP[i],b=TIPP[i+1]??KNALL,A=wegB[i],B=wegB[i+1]??[PX,1.5],y=i===n-1?(TEAM===2?.77:2.72)+R_:BO;if(t<b){const u=(t-a)/(b-a),h=[4.6,3.8,2.9,2.1,1.5,2.6][i];return[hin(A[0],B[0],u),hin(BO,y,u)+4*h*u*(1-u),hin(A[1],B[1],u)]}}return[PX,(TEAM===2?.77:2.72)+R_,1.5]}
+/* ---------- Kamera ---------- */
+function kamera(t){let p,z,f;const nach=t-KNALL;
+ if(nach>=0){const e=e3(nach/5);p=V3(Math.sin(t*.17)*2.4*e,3+e*1.75+Math.sin(t*.23)*.4*e,(SIEG?8.6:10.5)+e*(SIEG?11.6:10.4));z=V3(0,(SIEG?4.6:5.4)+e*.8,-2);f=50-e*9}
+ else if(!SIEG){const[x,y,q]=ballOrt(t),e=st(0,5.6,t);p=V3(hin(-PX*.5,PX*.35,e)+3-e*3,1.5+e*1.2,11.5-e*.8);z=V3(x*.75,Math.min(5.5,y*.7+1.2),q*.6);f=44-e*6}
+ else if(t<4.5){const e=kl(t/4.1),x=Math.sin(e*PI*1.0+PI*1.5);p=V3(x*1.6,2.4,11.6-e*1.6);z=V3(0,2.1,1);f=54-e*8}
+ else if(t<5.7){const q=TEAM?1:-1,e=(t-4.5)/1.2;p=V3(q*(2.7+e*.3),1.7+e*.1,8.2-e*.5);z=V3(q*5.4,1.9,1.4);f=40}
+ else{const e=(t-5.7)/2.5,w=-.9+e*1.25;p=V3(Math.sin(w)*(5.4+e*1.2),1.3+e*1.5,.6+Math.cos(w)*(5.4+e*1.2));z=V3(0,2.1+e*1.4,.6);f=46}
+ const w=gu.wucht.value*Math.exp(-gu.stoss.value*7)*(t<4.5&&SIEG?.05:.14);p.x+=Math.sin(t*91)*w;p.y+=Math.sin(t*113)*w;cam.position.copy(p);cam.fov=f;cam.updateProjectionMatrix();cam.lookAt(z)}
+const FA=new T.Color(),FB=new T.Color();
+function bild(t){const voll=t>=KNALL,w4=SIEG?st(4.5,5.1,t):0;for(const k in F)F[k].copy(FA.set(GOLD[k])).lerp(FB.set(SF[k]),SIEG?w4*(t<KNALL?.55:1):0);bind.forEach(f=>f());
+ const dunkel=SIEG?(t>4.05&&t<4.5)||(t>8&&!voll):t>5.25&&!voll,puls=SIEG?0:t>KNALL?zuckt((t-KNALL-1.4)%1.05,0)*(t>KNALL+1.4):0;
+ let ls=-9,wu=0;for(const x of SIEG?[4.5]:TIPP)if(t>=x){ls=x;wu=SIEG?1.2:.8}if(voll){ls=KNALL;wu=SIEG?1.6:1.2}if(t>KNALL+4){const r=SIEG?2.4:3.15,q=(t-KNALL)%r;if(q<2){ls=t-q;wu=.45}}
+ gu.stoss.value=t-ls;gu.wucht.value=wu;gu.t.value=t;linse.value=voll?Math.exp(-(t-KNALL)*2.2)*.8:.2*zuckt(t,ls)*(wu>0);
+ const an1=dunkel?.02:SIEG?(voll?1:t<4.5?.12+.1*st(0,3,t):.34):voll?.5+.18*puls:.05+.2*zuckt(t,ls)*(wu>0);gu.an.value=an1;
+ /* Buchstaben: kommen beim Knall aus dem Ball oder steigen hinter dem Pokal auf */
+ const[bx,by,bz]=SIEG?[0,0,0]:ballOrt(t),L=t-KNALL;
+ BU.forEach((g,i)=>{const e=e3((L-i*.035)/.55),q=1-e;g.visible=L>i*.035;const vx=SIEG?0:bx,vy=SIEG?2.5:by,vz=SIEG?-2:bz;g.position.set(hin(vx,g.ziel.x,e),hin(vy,g.ziel.y,e)+Math.sin(kl(e)*PI)*1.6+(L>1?Math.sin(t*1.1+i*.55)*.06:0),hin(vz,g.ziel.z,e)+Math.sin(kl(e)*PI)*3);g.rotation.set(q*4,g.dreh+q*(i%2?5:-5)+(L>1?Math.sin(t*.8+i*.4)*.035:0),q*2);g.scale.setScalar(g.G*Math.max(.02,e))});
+ /* Ball */
+ ball.visible=!SIEG||pokal.visible;if(SIEG){ball.scale.setScalar(.62);ball.rotation.y=t*.5}else{ball.position.set(bx,by,bz);let q=1;for(const x of TIPP){const u=t-x;if(Math.abs(u)<.16)q=Math.min(q,1-.24*Math.cos(u/.16*PI/2))}ball.scale.set(R_*(2-q),R_*q,R_*(2-q));ball.rotation.set(t<KNALL?t*3.2:KNALL*3.2,0,-(t<KNALL?t:KNALL)*1.7*Math.sign(PX||1));schein.position.set(bx,by+1.6,bz+2);schein.intensity=dunkel?10:70+60*zuckt(t,ls)+50*puls}
+ /* Pokal faehrt aus der Buehne */
+ if(SIEG){const u=e3((t-5.7)/2.1),y=t<5.7?-6:hin(-4.6,.77,u)+(voll?(1-Math.cos(Math.min(1,L/3)*PI))*.25+Math.sin(t*.9)*.06:0);pokal.visible=t>5.7;pokal.position.set(0,y,.6);pokal.rotation.y=(t-5.7)*(voll?.42:.9)+(voll?0:0);if(voll)pokal.rotation.y=(KNALL-5.7)*.9+(t-KNALL)*.42;const gr=.95-.09*e3(L/2.5)*(L>0);pokal.scale.setScalar(gr);ball.scale.setScalar(.65*gr);ball.position.set(0,y+(.9+3.14+.48)*gr,.6);schein.position.set(2,y+4,4);schein.intensity=dunkel?20:110}
+ halo.forEach((g,i)=>{const e=dunkel?0:voll?1:SIEG?.25:.1+.7*zuckt(t,ls);g.lm.color.multiplyScalar(.02+e*.98*(SIEG||!voll?1:.7));const h=voll?st(KNALL,KNALL+3,t):0;g.position.y=11.3+i*.4-(1-h)*(1.4+i*.3)+Math.sin(t*.7+i*1.3)*.22*h;g.rotation.set(Math.sin(t*.5+i*1.1)*.11,0,Math.cos(t*.43+i*1.4)*.09)});
+ /* Scheinwerfer: beim Matchball treffen sich alle auf dem Ball */
+ SW.forEach((p,i)=>{let l;if(dunkel)l=0;else if(SIEG)l=voll?1+.9*Math.exp(-L*1.2):t<4.5?.3*(Math.sin(t*11+i*2.1)>.2?1:.2):.35;else l=voll?.5+.2*puls:.1+.5*zuckt(t,ls);p.mt.uniforms.s.value=p.i*l;p.q.material.color.copy(F[p.key]).multiplyScalar(kl(l));const v=voll&&L<3&&SIEG?1.8:.6;if(p.boden){p.rotation.z=PI+p.boden*-.18+Math.sin(t*v+i)*.3;p.rotation.x=-.12}else{const zx=SIEG?0:Math.atan2(bx-p.position.x,p.position.y-by);p.rotation.z=SIEG?Math.sin(t*v+i*.75)*.42:zx+Math.sin(t*.6+i)*.05;p.rotation.x=SIEG?.24*Math.sin(t*.4+i*1.7)+.08:-Math.atan2(bz-p.position.z,p.position.y-by)}});
+ const la=SIEG?(voll?Math.max(0,1-(L-6)/3):0):0;las.forEach(g=>{g.visible=la>.01;g.m.color.copy(F[g.k%3?'strahl':'akzent']).multiplyScalar(la*1.1);g.rotation.set(.35*Math.sin(t*.9+g.q)+.25,0,g.q*(.5+.32*Math.sin(t*1.1))+(g.k-5.5)*(.06+.05*Math.sin(t*1.3)))});
+ /* Pyro und Konfetti kommen beim Sieg alle zehn Sekunden wieder */
+ const wo=SIEG&&voll?(L<20?L%9.6:9.6+L%14>9.6?L%14:0):-1;pyU.alter.value=wo;py.visible=wo>=0&&wo<4.6;konf(wo-.15);
+ /* Pulte: Punkte zaehlen hoch, danach bleibt nur das Siegerpult hell */
+ if(SIEG)pulte.forEach(([,,g],i)=>g.zeig(String(Math.round(PA[i]*st(.5,3.7,t)))));
+ pulte.forEach(([m,l],i)=>{const er=!SIEG?TEAM===2||TEAM===i:TEAM===i;let v;if(SIEG)v=dunkel?.04:t<4.05?.75+.25*Math.sin(t*14+i*PI):er?1:.07;else v=dunkel?.05:voll?(er?.95:.12):.22+.25*zuckt(t,ls);m.color.setScalar(v);l.intensity=(SIEG?45:9)*v});
+ spot.intensity=460*(dunkel?.04:SIEG?(voll?1:t>5.7?.9:.2):.5);rim.intensity=170*an1;vl.intensity=dunkel?5:SIEG&&voll?90:28;s.environmentIntensity=dunkel?.03:voll?.18:.12;spot.target=SIEG?pokal:ball;
+ const j=voll?(SIEG?Math.max(.45,1-(L-14)/12):Math.max(.12,.7-L*.2)):SIEG&&t>4.5?.5:.05;leute(t,Math.min(1,j));blitz.forEach((o,i)=>{const q=Math.floor(t*7+i*3.3),z=rnd(q*17+i)>(SIEG&&t>4.5?(L<8?.8:.94):1.1)?1-(t*7+i*3.3)%1:0;o.scale.setScalar(.01+z*2.4)});
+ kamera(t);R.toneMapping=T.NeutralToneMapping;R.toneMappingExposure=1;kt.render()}
+let t0=performance.now()-1000*(Q.get('t')||0),fest=Q.get('stand')??(Q.has('t')?null:'0');const NAME=SIEG?'sieg':'matchball';
+const los=async()=>{await KLANG.bereit;const k=klang();t0=performance.now()+50;fest=null;k.muster(NAME,0,1.5);if(parent!==window)setTimeout(()=>{if(ac&&ac.state!=='running'){ac.close();ac=aus=null;parent.postMessage({stumm:'film',ton:NAME,seit:.3},'*')}},300)};window.__stand=x=>{fest=x;t0=performance.now()};
+addEventListener('message',e=>{if(e.data==='los')los()});addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();los()}});
+KLANG.bereit.then(()=>{bild(KNALL+2);parent.postMessage('bereit','*');(function f(){const u=(performance.now()-t0)/1000;bild(Math.max(0,fest!==null?+fest+u/1e3:u));requestAnimationFrame(f)})()});
+</script></body></html>

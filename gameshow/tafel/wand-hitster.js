@@ -1,0 +1,2 @@
+/* Hitster laeuft auf seiner eigenen Seite (hitster/tv.html, siehe GS.rahmen in core/show.js). Hier nur ein ruhiges Ersatzbild fuer Uebersichten */
+GS.wand.hitster={show:()=>'',dran:s=>s.phase==='LOBBY'||s.phase==='ENDE'?null:s.aktiv,steht:()=>'Hitster',male(x,s,c){const M=GS.mal;x.fillStyle='#f6e8c4';x.fillRect(-20,-10,1960,714);for(const i of[0,1]){x.fillStyle='#211a26';M.fleck&&0;x.beginPath();x.arc(700+i*520,340,210,0,7);x.fill();x.fillStyle=i?'#6a4696':'#e8582c';x.beginPath();x.arc(700+i*520,340,84,0,7);x.fill()}M.txt(x,'Hitster',960,620,90,{f:'#211a26'})}};

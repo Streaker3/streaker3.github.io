@@ -1,0 +1,5 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Werbung</title><link rel="icon" href="data:,"><style>html{background:#000;height:100%;overflow:hidden}*{box-sizing:border-box;margin:0}body{height:100%;display:grid;place-items:center}canvas{width:min(100vw,177.78vh);height:min(56.25vw,100vh);display:block;grid-area:1/1}#tipp{grid-area:1/1;z-index:2;font:600 22px system-ui;color:#111;background:#fff;border-radius:99px;padding:16px 30px;cursor:pointer}#tipp[hidden]{display:none}</style></head><body>
+<script src="lib/three.js"></script><script src="ton/stimmen/liste.js"></script><script src="core/intro-figur.js"></script><script src="core/intro-gang.js"></script><script src="core/spot-filter.js"></script><script src="core/spot.js"></script><script src="core/spot-auto.js"></script><script>
+/* spot.html?s=typico : Klick oder Leertaste startet */
+{const n=(Q.get('s')||'typico').replace(/[^a-z]/g,'');document.title=n;const e=document.createElement('script');e.src=`spots/${n}.js`;document.body.append(e)}
+</script></body></html>

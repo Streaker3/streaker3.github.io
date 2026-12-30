@@ -1,0 +1,23 @@
+<!doctype html><html lang="de" class="seite"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Schlag das Paar: die Gameshow für zu Hause</title>
+<meta name="description" content="Zwei Paare, ein Fernseher, fünf Handys. Einer leitet die Show, vier spielen."><meta name="theme-color" content="#080912"><link rel="icon" href="bild/icon.svg">
+<link rel="stylesheet" href="core/base.css"><link rel="stylesheet" href="core/start.css"></head>
+<body>
+<main id="start">
+ <section class="held"><h1 class="nurvorlesen">Schlag das Paar</h1><div class="worte">
+  <p class="satz">Die Gameshow für euer Wohnzimmer. Zwei Paare spielen, einer leitet die Show.</p>
+  <div class="gross" id="amGross"><button class="los" id="los">Show starten</button><button class="zwei" id="frisch" hidden>Neu anfangen</button><button class="zwei" data-trailer>Trailer ansehen</button></div>
+  <form class="klein" id="amKlein" hidden><label for="code">Code vom großen Bildschirm</label><div><input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD"><button class="los">Mitspielen</button></div></form>
+ </div></section>
+ <section class="ablauf"><h2>So geht’s los</h2><ol>
+  <li><b>Laptop an den Fernseher</b><p>Per Kabel, mit Ton. Diese Seite dort in Chrome öffnen und auf „Show starten“ klicken.</p></li>
+  <li><b>Handys scannen den Code</b><p>Jeder sucht sich seinen Platz aus. Zu installieren gibt es nichts.</p></li>
+  <li><b>Einer leitet</b><p>Auf dem Handy der Spielleitung steht immer, was gerade dran ist: was du vorliest und welchen Knopf du drückst.</p></li></ol></section>
+ <section class="braucht"><div><h2>Das braucht ihr</h2><ul><li>Fünf Leute mit Handy: zwei Paare und eine Spielleitung</li><li>Einen Laptop oder Computer, am besten am Fernseher</li><li>Internet für alle Geräte</li><li>Zeit für 3 bis 11 Spiele, also 45 Minuten bis drei Stunden</li></ul></div>
+  <div><h2>Schön, wenn ihr habt</h2><ul><li>Zwei Plastikbecher und Klebeband</li><li>Eine Packung Spaghetti und zwei Scheren</li><li>Ein Maßband</li></ul><p>Fehlt etwas, schlägt die Show nur Spiele vor, die ohne gehen.</p></div></section>
+ <section class="spiele"><h2>Die Spiele</h2><div id="liste"></div></section>
+ <footer><a href="quellen.html">Bilder, Musik und Quellen</a></footer>
+</main>
+<div id="buehne" hidden><iframe id="show" title="Die Show" allow="autoplay; fullscreen"></iframe><div id="karte" hidden></div><div id="balken" hidden></div><button id="vollbild" hidden>Vollbild</button></div>
+<dialog id="trailer"><video controls playsinline preload="none" src="vorschau/trailer.mp4"></video><button aria-label="Trailer schließen">Schließen</button></dialog>
+<div id="app" hidden></div>
+<script src="core/schrift.js"></script><script src="ton/klaenge.js"></script><script src="core/core.js"></script><script src="core/songs-start.js"></script><script src="core/songs.js"></script><script src="core/platten.js"></script><script src="core/eigene.js"></script><script src="core/werbung.js"></script><script src="core/showregeln.js"></script><script src="core/qr.js"></script><script src="core/erde.js"></script><script src="core/silhouetten.js"></script><script src="games/_liste.js"></script><script src="games/_handys.js"></script><script src="core/leitfaden.js"></script><script>HITSTER_ORT="hitster/"</script><script src="hitster/kern.js"></script><script src="hitster/ton.js"></script><script src="core/relais.js"></script><script src="core/handys.js"></script><script src="core/host.js"></script><script src="core/start.js"></script></body></html>

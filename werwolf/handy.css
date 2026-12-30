@@ -1,0 +1,33 @@
+:root{color-scheme:dark}
+body{min-height:100dvh;background:#14252f;color:#efe4c8;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+header{display:flex;align-items:center;justify-content:space-between;padding:10px 20px 0;font-size:19px}.ich{font-weight:600}.rollen-knopf{min-height:44px;padding:0 0 0 20px;font-weight:400;text-decoration:underline;text-underline-offset:4px}
+main{flex:1;display:flex;flex-direction:column;gap:14px;padding:14px 20px 20px;width:100%;max-width:480px;margin:auto}
+main.mitte{justify-content:center;text-align:center;align-items:center}
+h1{font-size:76px;font-weight:700}h2{font-size:38px}
+.leise{color:#b3bfb8}
+form{display:grid;gap:12px;width:100%;margin-top:10px}label{text-align:left;font-weight:600}
+input{width:100%;height:58px;border:0;border-radius:10px;padding:0 16px;font:600 24px Grenze,serif;background:var(--papier);color:var(--tinte);-webkit-user-select:text;user-select:text}.codefeld{text-transform:uppercase;letter-spacing:.2em}
+.knopf{width:100%;min-height:58px;border-radius:10px;background:var(--papier);color:var(--tinte);font-size:23px}.knopf:active{transform:scale(.98)}.knopf:disabled{background:#2a3e48;color:#8fa09f}
+.fehler{color:#ff9c86;font-weight:600;min-height:1.3em}
+.haus{width:150px;--wand:#cdbd9f;--balken:#3a2c28}.wand,.kamin{fill:var(--wand)}.kamin{filter:brightness(.7)}.balken{fill:none;stroke:var(--balken);stroke-width:4}.dachlinie{stroke:#0003;stroke-width:2;fill:none}.fenster rect{fill:#ffc152}.fenster path{fill:none;stroke:var(--balken);stroke-width:2}.tuer{fill:var(--balken)}.bretter{display:none}
+.namen{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.namen span{background:#22394a;border-radius:6px;padding:3px 10px}
+/* Rollenkarte: verdeckt, solange kein Finger darauf liegt */
+.dreh{width:min(74vw,290px,42vh);aspect-ratio:3/4;border-radius:14px;position:relative;touch-action:none;cursor:pointer;padding:0}
+.dreh>span{position:absolute;inset:0;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ruecken{background:#22394a;box-shadow:inset 0 0 0 6px #22394a,inset 0 0 0 8px #efe4c8;font-size:22px;gap:12px;padding:20px}.ruecken svg{width:84px}
+.vorn{background:var(--papier);color:var(--tinte);box-shadow:inset 0 0 0 6px var(--papier),inset 0 0 0 8px var(--tinte);padding:22px;opacity:0}.vorn .bild{width:78%}.vorn strong{font:600 34px/1 "Grenze Gotisch",serif;margin-top:10px}
+.offen .vorn{opacity:1}.offen .ruecken{opacity:0}
+.geheim{min-height:5.200em;opacity:0;display:grid;gap:4px;align-content:start;font-size:19px}.offen~.geheim{opacity:1}
+/* Auswahl: sieht für alle Rollen gleich aus */
+.wahl{display:grid;gap:8px}.wahl.viele{grid-template-columns:1fr 1fr}
+.wahl button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:54px;padding:6px 16px;border-radius:10px;background:#22394a;text-align:left;font-size:22px;flex-wrap:wrap}.wahl.viele button{padding:6px 12px;font-size:20px}
+.wahl [aria-pressed=true]{background:var(--papier);color:var(--tinte)}.wahl small{font-size:16px;font-weight:400}.fertig .wahl button:not([aria-pressed=true]){opacity:.45}
+.zettel{background:#22394a;border-radius:10px;padding:12px 16px}.zettel b{font-weight:600}
+.trank{display:flex;gap:12px;align-items:center;justify-content:space-between}.trank button{min-height:48px;padding:0 18px;border-radius:8px;box-shadow:inset 0 0 0 2px currentColor;flex:none}.trank [aria-pressed=true]{background:var(--papier);color:var(--tinte);box-shadow:none}
+.unten{position:sticky;bottom:64px;margin-top:auto;padding:12px 0 4px;background:linear-gradient(#14252f00,#14252f 22%);display:grid;gap:8px}.unten p{text-align:center}
+.knopf.still{background:none;color:inherit;box-shadow:inset 0 0 0 2px #5b7078}
+.alle{width:100%;display:grid;gap:2px;text-align:left}.alle div{display:flex;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid #2c4452}.alle .bild{width:40px;height:40px;background:var(--papier);border-radius:6px;padding:4px;flex:none}.alle b{font-weight:600;flex:1}.alle .weg b{text-decoration:line-through;opacity:.65}
+footer{z-index:2;position:sticky;bottom:0;padding:6px 20px 12px;background:#14252f;text-align:center}footer button{width:100%;max-width:440px;min-height:46px;font-size:18px;font-weight:400;touch-action:none;border-radius:8px;background:#1c323f}
+footer.offen button{background:var(--papier);color:var(--tinte);font-weight:600}
+.buch{margin:auto;border:0;border-radius:14px;background:#1c323f;color:#efe4c8;width:min(92vw,440px);max-height:86dvh;overflow:auto;padding:22px 20px}.buch::backdrop{background:#0009}.buch h2{font-size:30px;margin-bottom:10px}.buch .alle{margin-bottom:16px}.buch .alle span{display:block;flex:1;font-size:18px}.buch .alle b{display:block;font-size:20px}
+.leitung{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));background:var(--rot);color:#fff6e0;font-weight:600;padding:8px 18px;border-radius:8px;white-space:nowrap}

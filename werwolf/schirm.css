@@ -1,0 +1,92 @@
+html,body{height:100%;overflow:hidden}
+body{--dauer:2.4s;--schrift:#f6ecd0;--b1:#24465a;--b2:#16323f;--wiese:#1d3b38;--wand:#51605f;--balken:#1a2a30;--fenster:#ffc152;--dachton:.62;color:var(--schrift);background:#14283a;transition:color var(--dauer);position:relative}
+body[data-licht=morgen]{--b1:#a9a39d;--b2:#5e7472;--wiese:#3f5d50;--wand:#cdbd9f;--balken:#4a3a30;--fenster:#5a5a55;--dachton:.9;--schrift:#22333a}
+body[data-licht=tag]{--b1:#9dbcb4;--b2:#56796b;--wiese:#43694f;--wand:#f0e2c2;--balken:#5a4030;--fenster:#41565b;--dachton:1;--schrift:#1b2e35}
+body[data-licht=abend]{--b1:#a8604f;--b2:#5a3f48;--wiese:#3d4640;--wand:#cf9f78;--balken:#43292a;--fenster:#ffc152;--dachton:.8;--schrift:#2a1a1f}
+.himmel,.himmel i,.sterne{position:absolute;inset:0;width:100%;height:100%}
+.himmel i{opacity:0;transition:opacity var(--dauer)}
+.h-nacht{background:linear-gradient(#0f2133,#1d4055 55%,#3b6670)}.h-morgen{background:linear-gradient(#a9bdc2,#ecd3b4 50%,#f3b98c)}.h-tag{background:linear-gradient(#a9cfd6,#d8e6d8 55%,#f3ebcf)}.h-abend{background:linear-gradient(#d98f6b,#efb277 45%,#f4d08c)}
+[data-licht=nacht] .h-nacht,[data-licht=morgen] .h-morgen,[data-licht=tag] .h-tag,[data-licht=abend] .h-abend{opacity:1}
+.sterne{opacity:0;transition:opacity var(--dauer)}[data-licht=nacht] .sterne{opacity:1}
+/* Mond trägt erst den QR-Code, später zeigt er die Stunde */
+.mond{--g:min(15vh,15vw);position:absolute;width:var(--g);height:var(--g);right:6vw;top:5vh;border-radius:50%;transition:all 1.6s cubic-bezier(.5,0,.2,1)}
+.scheibe{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 42% 38%,#fff8e2,var(--mond) 60%,#e2d2a6);box-shadow:0 0 9vh #f6ecd066,0 0 2vh #f6ecd055;transition:box-shadow var(--dauer);display:grid;place-items:center}
+[data-licht=tag] .scheibe,[data-licht=morgen] .scheibe{box-shadow:0 0 14vh #fff6d0}
+.qr{width:75%;opacity:0;transition:opacity .5s}.qr svg{display:block;width:100%}.qr svg path:first-child{fill:none}.qr svg path{fill:#14252e}
+.zeichen{position:absolute;width:62%;opacity:0;transition:opacity .8s}
+[data-phase=lobby] .mond,.gross-qr .mond{--g:min(60vh,42vw);right:5vw;top:2vh}
+[data-phase=lobby] .qr,.gross-qr .qr{opacity:1}[data-phase=lobby] .zeichen{opacity:0}
+.gross-qr .mond{z-index:20}
+[data-phase=ende] .mond{--g:min(40vh,34vw);right:50%;top:3vh;transform:translateX(50%)}[data-phase=ende]:not(.gross-qr) .zeichen{opacity:1}
+/* Landschaft */
+.land{position:absolute;inset:0;pointer-events:none}.berg{position:absolute;left:0;right:0}.berg svg{display:block;width:100%;height:100%}.berg path{transition:fill var(--dauer)}
+.b1{bottom:30vh;height:22vh}.b1 path{fill:var(--b1)}.b2{bottom:25vh;height:19vh}.b2 path{fill:var(--b2)}
+.wiese{position:absolute;left:-10vw;right:-10vw;bottom:-14vh;height:52vh;border-radius:50% 50% 0 0/30% 30% 0 0;background:var(--wiese);transition:background var(--dauer)}
+.augen{position:absolute;left:0;right:0;bottom:34vh;height:7vh;opacity:0;transition:opacity 2s}[data-licht=nacht] .augen{opacity:1}
+.augen i{position:absolute;width:1.500vh;height:.5vh;animation:blinzeln 9s infinite}.augen i::before,.augen i::after{content:"";position:absolute;width:.5vh;height:.5vh;border-radius:50% 0;background:var(--gold)}.augen i::after{right:0;border-radius:0 50%}
+@keyframes blinzeln{0%,8%,46%,50%,100%{opacity:0}12%,28%,32%,42%{opacity:1}30%{opacity:0}}
+.nebel{position:absolute;left:-20%;right:-20%;bottom:18vh;height:20vh;background:radial-gradient(50% 50% at 30% 60%,#cfe0dc30,#0000),radial-gradient(40% 45% at 72% 50%,#cfe0dc28,#0000);animation:ziehen 40s ease-in-out infinite alternate;pointer-events:none}
+@keyframes ziehen{to{transform:translateX(12%)}}
+/* Dorf: jedes Haus ist eine Person */
+.dorf{position:absolute;z-index:4;left:3vw;right:3vw;bottom:7vh;display:flex;flex-direction:column;align-items:center;gap:.6vh;pointer-events:none}
+.gasse{display:flex;justify-content:center;gap:1.2vw}
+.heim{--h:min(17vh,11.500vw);width:var(--h);padding:0;color:#f6ecd0;text-align:center;pointer-events:auto;animation:auf .7s cubic-bezier(.2,1.4,.4,1) backwards;transform-origin:50% 90%}
+.zwei .heim{--h:min(12.500vh,9.600vw)}
+@keyframes auf{from{transform:scale(.2) translateY(30%);opacity:0}}
+.haus{display:block;width:100%;overflow:visible;transition:filter 1.2s,transform 1.2s}
+.wand,.kamin{fill:var(--wand);transition:fill var(--dauer)}.kamin{filter:brightness(.7)}
+.balken{fill:none;stroke:var(--balken);stroke-width:4;transition:stroke var(--dauer)}.dachlinie{stroke:#0003;stroke-width:2;fill:none}.dach{filter:brightness(var(--dachton));transition:filter var(--dauer)}
+.fenster rect{fill:var(--fenster);transition:fill 1s}.fenster path{fill:none;stroke:var(--balken);stroke-width:2}.tuer{fill:var(--balken)}
+.bretter{display:none}.bretter path{stroke:#6b5140;stroke-width:4.500}
+.heim b{display:block;font:600 min(2.700vh,24px)/1.1 Grenze,serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:.4vh;text-shadow:0 1px 3px #0008}
+.dunkel .fenster rect{fill:#2c3c40}
+.heim.tot .haus{filter:grayscale(.85) brightness(.62);transform:rotate(-2.500deg)}.heim.tot .fenster rect{fill:#101a1e}.heim.tot .bretter{display:block}.heim.tot b{opacity:.75;text-decoration:line-through}
+.heim small{display:block;font:400 min(2.100vh,17px)/1.1 Grenze,serif;min-height:1.1em;white-space:nowrap}
+.heim.fort b::after{content:" (weg)";font-weight:400}
+.heim:hover .haus{filter:brightness(1.12)}
+/* Bühne */
+.buehne{position:absolute;z-index:5;left:5vw;right:5vw;top:5vh;height:56vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1.8vh;pointer-events:none}.buehne>*{pointer-events:auto}
+.buehne h1{font-size:min(11vh,8vw)}.buehne h2{font-size:min(8.500vh,6.400vw);max-width:17em}
+.buehne p{font-size:min(3.700vh,30px);max-width:34em}
+.buehne .haupt{font-size:min(3.400vh,28px);padding:.55em 1.3em .6em;border-radius:8px;background:var(--rot);color:#fff6e0;box-shadow:0 5px 0 #7c1f18;transition:transform .1s,box-shadow .1s}
+.haupt:active{transform:translateY(4px);box-shadow:0 1px 0 #7c1f18}.haupt:disabled{background:#5e6a6b;box-shadow:0 5px 0 #414c4e;color:#e8e2d0}
+.neben{padding:.45em .8em;border-radius:8px;box-shadow:inset 0 0 0 2px currentColor}
+.reihe{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
+[data-phase=lobby] .buehne{align-items:flex-start;text-align:left;right:49vw;height:64vh;top:3vh;gap:1.6vh}
+[data-phase=lobby] h1{font-size:min(15vh,11.500vw);font-weight:700;letter-spacing:-.01em}
+.code{font-weight:600;letter-spacing:.12em}
+.kader{display:flex;flex-wrap:wrap;gap:8px}
+.kader button,.kader .wolfzahl{display:flex;align-items:center;gap:7px;height:46px;padding:0 12px 0 6px;border-radius:8px;font-size:19px;background:#0c1c2873;color:#c4cfca}
+.kader .bild{width:34px;height:34px;background:#8c9a98;border-radius:5px;padding:3px}
+.kader [aria-pressed=true],.kader .wolfzahl{background:var(--papier);color:var(--tinte)}.kader [aria-pressed=true] .bild,.wolfzahl .bild{background:none}
+.wolfzahl{font-weight:600}.wolfzahl button{padding:0;width:38px;height:38px;justify-content:center;background:var(--tinte);color:var(--papier);font-size:24px}.wolfzahl button:disabled{opacity:.35}
+.zeitwahl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:19px}.zeitwahl button{height:38px;padding:0 12px;border-radius:8px;font-size:19px}.zeitwahl [aria-pressed=true]{background:var(--papier);color:var(--tinte)}
+.zaehler{font-size:min(3.700vh,30px)}.zaehler b{font-weight:600}
+.uhr{font:600 min(17vh,13vw)/.85 "Grenze Gotisch",serif;font-variant-numeric:tabular-nums}.uhr.knapp{color:#8c1f17}
+.karte{width:min(24vh,220px)}.karte h3{font-size:min(3.500vh,31px)}.buehne .karte{animation:drehen .8s cubic-bezier(.2,.8,.3,1) backwards}
+@keyframes drehen{from{transform:perspective(900px) rotateY(100deg);opacity:0}}
+.tote{display:flex;gap:4vw;justify-content:center}.tote>div{display:flex;flex-direction:column;align-items:center;gap:1.2vh}.tote h2{font-size:min(6.500vh,54px)}
+.stimmen{display:grid;gap:1vh;text-align:left;font-size:min(3.500vh,28px)}
+.stimmen div{display:flex;gap:.5em;align-items:center;flex-wrap:wrap}.stimmen b{min-width:6em;text-align:right;font-weight:600}.stimmen .meist b{color:#8c1f17}
+.stimmen span{background:var(--papier);color:var(--tinte);border-radius:6px;padding:.05em .5em .12em;animation:rein .4s backwards}@keyframes rein{from{transform:translateY(-14px);opacity:0}}
+.stimmen .leer{background:#0002;color:inherit}
+.buehne>*{animation:da .6s backwards}@keyframes da{from{opacity:0;transform:translateY(12px)}}
+[data-phase=ende] .buehne{top:44vh;height:auto;gap:1vh}[data-phase=ende] .buehne h2{font-size:min(7.500vh,60px)}[data-phase=ende] .buehne p{font-size:min(3vh,25px)}
+[data-licht=nacht][data-phase=ende] .buehne{text-shadow:0 2px 12px #0a1822}
+/* Leiste */
+.leiste{position:absolute;z-index:21;left:0;right:0;bottom:1.2vh;display:flex;justify-content:center;gap:6px;color:#f6ecd0;flex-wrap:wrap}
+.leiste button{font-size:18px;font-weight:400;padding:6px 12px;border-radius:6px}.leiste button:hover{background:#0004}.leiste [aria-pressed=false]{text-decoration:line-through;opacity:.7}
+[data-phase=lobby] .nur-spiel,[data-phase=lobby] [data-k=qr]{display:none}
+.stoerung{position:absolute;z-index:30;left:50%;top:14px;transform:translateX(-50%);background:var(--rot);color:#fff6e0;padding:8px 18px;border-radius:8px;font-weight:600}
+.frage{margin:auto;border:0;border-radius:12px;padding:26px;width:min(440px,90vw);background:var(--papier);color:var(--tinte)}.frage::backdrop{background:#0a1822b0}.frage h2{font-size:38px;margin-bottom:8px}.frage form>div{display:flex;gap:10px;margin-top:20px}.frage button{flex:1;min-height:50px;border-radius:8px;box-shadow:inset 0 0 0 2px var(--tinte)}.frage .ja{background:var(--rot);color:#fff6e0;box-shadow:none}
+/* Hochformat: Tablet oder ein Handy in der Tischmitte */
+@media(max-aspect-ratio:1/1){
+ [data-phase=lobby] .mond,.gross-qr .mond{--g:min(80vw,40vh);right:50%;transform:translateX(50%);top:1.5vh}
+ [data-phase=lobby] .buehne{top:42vh;right:5vw;height:auto;align-items:center;text-align:center;gap:1vh}[data-phase=lobby] h1{font-size:min(8vh,17vw)}.kader,.zeitwahl{justify-content:center}
+ .kader button,.kader .wolfzahl{height:38px;font-size:16px}.kader .bild{width:26px;height:26px}.wolfzahl button{width:30px;height:30px}.buehne p,.zaehler{font-size:min(2.600vh,28px)}
+ [data-phase=lobby] .dorf{bottom:5vh}[data-phase=lobby] .heim{--h:min(6.500vh,11vw)}.wiese{height:46vh}.gasse{flex-wrap:wrap}.heim b{font-size:min(2vh,20px)}
+ .tote{flex-wrap:wrap}.leiste button{font-size:15px;padding:4px 7px}.mond{--g:18vw}.buehne{top:10vh;height:52vh}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation-duration:.01s!important}.nebel,.augen i{animation:none}}
+/* Im Warteraum darf nichts vor dem QR-Code stehen */
+[data-phase=lobby] .b1{bottom:25vh}[data-phase=lobby] .b2{bottom:21vh}[data-phase=lobby] .wiese{height:47vh}[data-phase=lobby] .zwei .heim{--h:min(9.800vh,9.600vw)}
+@media(min-aspect-ratio:1/1){.gross-qr:not([data-phase=lobby]) .mond{--g:min(64vh,60vw);right:50%;transform:translateX(50%)}}

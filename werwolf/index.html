@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Werwolf</title>
+<meta name="description" content="Werwolf für alle im selben Raum. Der große Bildschirm erzählt, jedes Handy kennt eine geheime Rolle."><meta name="robots" content="noindex"><meta name="theme-color" content="#14283a">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="basis.css"><link rel="stylesheet" href="schirm.css">
+</head><body data-licht="nacht" data-phase="lobby">
+<div class="himmel" aria-hidden="true"><i class="h-nacht"></i><i class="h-morgen"></i><i class="h-tag"></i><i class="h-abend"></i><canvas class="sterne"></canvas></div>
+<div class="mond"><div class="scheibe"><div class="qr"></div><div class="zeichen"></div></div></div>
+<div class="land" aria-hidden="true"><div class="berg b1"></div><div class="berg b2"></div><div class="augen"></div><div class="wiese"></div></div>
+<div class="nebel" aria-hidden="true"></div>
+<div class="dorf"></div>
+<main class="buehne" aria-live="polite"></main>
+<nav class="leiste"><button data-k="qr">QR-Code</button><button data-k="stimme" aria-pressed="true">Erzähler</button><button data-k="ton" aria-pressed="true">Geräusche</button><button data-k="voll">Vollbild</button><button data-k="ende" class="nur-spiel">Beenden</button></nav>
+<dialog class="frage"><form method="dialog"><h2></h2><p></p><div><button value="nein">Zurück</button><button value="ja" class="ja"></button></div></form></dialog>
+<p class="stoerung" role="alert" hidden></p>
+<script src="relais.js"></script><script src="qr.js"></script><script src="regeln.js"></script><script src="bilder.js"></script><script src="klang.js"></script><script src="raum.js"></script><script src="schirm.js"></script>
+</body></html>

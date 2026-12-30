@@ -9,7 +9,7 @@
 #passwort input:focus{outline:3px solid var(--blau);outline-offset:0}#passwort .meldung{min-height:20px;margin:8px 0;color:#d70015}
 .tasten{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tasten button{height:48px;border:0;border-radius:14px;background:var(--knopf);color:var(--ink);font:650 16px inherit;font-family:inherit;font-weight:650;cursor:pointer}.tasten .an{background:#0060df;color:#fff}.tasten button:disabled{opacity:.6}
 #arbeit{scroll-margin-top:70px}#arbeit .projekte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;padding:0 20px}
-#arbeit .karte{height:300px;min-height:0;max-width:570px;width:100%}#arbeit .leiste{background:#10151cf2}#arbeit h3{font-size:34px;font-weight:800;letter-spacing:-.02em;text-shadow:0 2px 14px #000a}
+#arbeit .karte{height:300px;min-height:0;max-width:570px;width:100%}#arbeit .leiste{background:#10151cf2}#arbeit .karte>picture img{object-position:62% 0}#arbeit h3{font-size:34px;font-weight:800;letter-spacing:-.02em;text-shadow:0 2px 14px #000a}
 @media(prefers-color-scheme:dark){#passwort{background:#1c1c1e}#passwort .meldung{color:#ff6961}}
 @keyframes wackeln{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}#passwort.falsch{animation:wackeln .12s 3}
 @media(prefers-reduced-motion:reduce){#passwort.falsch{animation:none}}

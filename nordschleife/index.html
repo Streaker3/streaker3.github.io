@@ -1,5 +1,8 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nordschleife GT3 RS</title>
+<html lang="de"><head><meta charset="utf-8">
+<script>/* Ladebilder: wechseln bei jedem Öffnen. Neues Bild nach assets/ legen und hier eintragen: Datei, Lage im Hochformat, winzige Vorschau (32x18 WebP) */
+(function(){var L=[['laden_heck','53% 50%','data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAABwBQCdASogABIAPtFepEyoJaOiMBgIAQAaCWcAyNQQ7MLd7NEQMvamzXXHHbzevbR83GDAAP71ew5NfwGGx4lHDO5hwEcP2TEoBW7arJ04WDZfsxAh7KoeLZOsXomi7QYMDQ0P79bqSfCNcptHAhE5hlrOons5DO/Lqb9vrv4YOYXWdE76ZPxZapf9UkYz+ALrR/aIWwXdhIG6flRkbI/YUX4eIkAA']],n=0;try{n=(+localStorage.getItem('nordschleife.ladebild')||0)%L.length;localStorage.setItem('nordschleife.ladebild',(n+1)%L.length)}catch(e){}
+var b=L[n],i=new Image();i.alt='';i.fetchPriority='high';i.decoding='async';i.style.cssText='object-position:'+b[1]+';background:url('+b[2]+') '+b[1]+'/cover';i.src='assets/'+b[0]+'.webp';window.ladebild=i})()</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nordschleife GT3 RS</title>
 <meta name="claude:search" content="3D-Rennspiel im Browser: die komplette Nürburgring-Nordschleife nach Laserscan, dazu Mugello, Yas Marina und der Madring, gefahren im Porsche 911 GT3 RS, BMW M4 GT3 oder Mercedes-AMG GT3. Mit Rundenzeiten, Abschnittszeiten, Geisterauto, Ideallinie, vier Kameras, drei Tageszeiten, Tastatur- und Gamepad-Steuerung.">
 <meta name="description" content="Die komplette Nordschleife nach Laserscan, gefahren im Porsche 911 GT3 RS."><meta name="theme-color" content="#0d110f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="robots" content="noindex"><link rel="stylesheet" href="style.css"></head>
 <body>
@@ -13,5 +16,5 @@
 <div id="fps" hidden></div>
 <main id="menu" hidden></main>
 <button id="fs" title="Vollbild (V)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg><span>Vollbild</span></button>
-<div id="load"><div><h1>Nordschleife</h1><p id="lmsg">Strecke wird geladen</p><div id="bar"><i></i></div></div></div>
+<div id="load"><script>document.currentScript.replaceWith(ladebild)</script><div><h1>Nordschleife</h1><p id="lmsg">Strecke wird geladen</p></div><div id="bar"><i></i></div></div>
 <script type="module" src="game.js"></script></body></html>

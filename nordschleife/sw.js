@@ -1,5 +1,5 @@
 // Offline-Speicher: Spieldaten einmal laden, Programmdateien bei jedem Start auffrischen
-const V='nordschleife-d69c335ee7',A='nordschleife-assets-7266e51f23';
+const V='nordschleife-5955ce2eb7',A='nordschleife-assets-12211488ce';
 self.addEventListener('install',e=>{self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('nordschleife-')&&n!==V&&n!==A).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||!u.href.startsWith(self.registration.scope))return;

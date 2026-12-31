@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8">
-<script>/* Ladebilder: wechseln bei jedem Öffnen. Neues Bild nach assets/ legen und hier eintragen: Datei, Lage im Hochformat, winzige Vorschau (32x18 WebP) */
+<script>/* Ladebilder: bei jedem Laden zufällig. Neues Bild nach assets/ legen und hier eintragen: Datei, Lage im Hochformat, winzige Vorschau (32x18 WebP), Gewicht (ohne Angabe 1, mit 2 doppelt so wahrscheinlich) */
 (function(){var L=[
 ['laden_schnee','50% 50%','data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAACQBQCdASogABIAPtFWpEuoJKOhsAgBABoJZwDA3CF5JNmCdL0mGq2bM63IO/J+Trhn3bl+AAD+vnuCkAFjJ4XPC7QSybxgLPFMInuBFVo6OKkSW8H2e/Jywh8VZbb1lHv0CpAcNhfZEgAepl5cKmJdDfWiyhacTz5xmPIa89d9iQ+lNKDwfZjymJBopgyUbaIImluycIgC3as/hpMPnWaQdE6Co36yosLBZfF5bTJcEERzl4+9uX/hMfjU6zXAoUKCCVd8AAA='],
 ['laden_yas','54% 50%','data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAABwBQCdASogABIAPtFWpk2oJCOiMBgIAQAaCWUAxNgyRl7G+LgvPyrkTKTUtOFGUvImMYAAAP74VmBXdWlEF6IPyHtbdFLtnjdxpvkQIRirA7eKCz7zvoiWIg12e1WaSRiW9y57lanxDU0SD/81/n+heT+ODGEv14QBvhbunc8KkxLdqQ0eLMvxzFD2qaG9HzXK/SYVpw0hkgb6PUte0RsuKBdw4oswR0oDbOZhe3pkeQJCaERowAAA'],
 ['laden_regen','64% 50%','data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAACQBQCdASogABIAPtFYpk0oJSOiMBgIAQAaCWIAuzOOxRxbJ5P8hO2TgzJSDnMBd6xsqJgqcAD+9tR7h5JfLw/uy+VrGqwvTCDdairRT1wsdQBaeZ12pL3Azo+ZQWOIgudsWCr6FmCdnVBxmwRONbxtPI4GD1WgbqdbHASgmj7ieSHwPkABhyoU5lK3+p4Es+SM/GKPoQpg5lhCnzEYAA=='],
 ['laden_karussell','18% 50%','data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACQAwCdASogABIAPtFgqU+oJSOiKAgBABoJaQDN/BEcjccK4dfAAP72iJUUOptqted36QDeQuSMJkdYPC4NrCdSoPXVGKMZZhHtRevO1GpgXcLB7P7eWEo+dAAAAA=='],
-['laden_heck','53% 50%','data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAABwBQCdASogABIAPtFepEyoJaOiMBgIAQAaCWcAyNQQ7MLd7NEQMvamzXXHHbzevbR83GDAAP71ew5NfwGGx4lHDO5hwEcP2TEoBW7arJ04WDZfsxAh7KoeLZOsXomi7QYMDQ0P79bqSfCNcptHAhE5hlrOons5DO/Lqb9vrv4YOYXWdE76ZPxZapf9UkYz+ALrR/aIWwXdhIG6flRkbI/YUX4eIkAA']],n=0;try{n=(+localStorage.getItem('nordschleife.ladebild')||0)%L.length;localStorage.setItem('nordschleife.ladebild',(n+1)%L.length)}catch(e){}
-var b=L[n],i=new Image();i.alt='';i.fetchPriority='high';i.decoding='async';i.style.cssText='object-position:'+b[1]+';background:url('+b[2]+') '+b[1]+'/cover';i.src='assets/'+b[0]+'.webp';window.ladebild=i})()</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nordschleife GT3 RS</title>
+['laden_heck','53% 50%','data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAABwBQCdASogABIAPtFepEyoJaOiMBgIAQAaCWcAyNQQ7MLd7NEQMvamzXXHHbzevbR83GDAAP71ew5NfwGGx4lHDO5hwEcP2TEoBW7arJ04WDZfsxAh7KoeLZOsXomi7QYMDQ0P79bqSfCNcptHAhE5hlrOons5DO/Lqb9vrv4YOYXWdE76ZPxZapf9UkYz+ALrR/aIWwXdhIG6flRkbI/YUX4eIkAA',2]],S=0;L.forEach(function(b){S+=b[3]||1});
+window.ladebild=function(){var z=Math.random()*S,n=0,b,i=new Image();while(n<L.length-1&&(z-=L[n][3]||1)>=0)n++;b=L[n];i.alt='';i.fetchPriority='high';i.decoding='async';i.style.cssText='object-position:'+b[1]+';background:url('+b[2]+') '+b[1]+'/cover';i.src='assets/'+b[0]+'.webp';return i};window.erstesBild=ladebild()})()</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nordschleife GT3 RS</title>
 <meta name="claude:search" content="3D-Rennspiel im Browser: die komplette Nürburgring-Nordschleife nach Laserscan, dazu Mugello, Yas Marina und der Madring, gefahren im Porsche 911 GT3 RS, BMW M4 GT3 oder Mercedes-AMG GT3. Mit Rundenzeiten, Abschnittszeiten, Geisterauto, Ideallinie, vier Kameras, drei Tageszeiten, Tastatur- und Gamepad-Steuerung.">
 <meta name="description" content="Die komplette Nordschleife nach Laserscan, gefahren im Porsche 911 GT3 RS."><meta name="theme-color" content="#0d110f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="robots" content="noindex"><link rel="stylesheet" href="style.css"></head>
 <body>
@@ -21,5 +21,5 @@ var b=L[n],i=new Image();i.alt='';i.fetchPriority='high';i.decoding='async';i.st
 <div id="fps" hidden></div>
 <main id="menu" hidden></main>
 <button id="fs" title="Vollbild (V)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg><span>Vollbild</span></button>
-<div id="load"><script>document.currentScript.replaceWith(ladebild)</script><div><h1>Nordschleife</h1><p id="lmsg">Strecke wird geladen</p></div><div id="bar"><i></i></div></div>
+<div id="load"><script>document.currentScript.replaceWith(erstesBild)</script><div><h1>Nordschleife</h1><p id="lmsg">Strecke wird geladen</p></div><div id="bar"><i></i></div></div>
 <script type="module" src="game.js"></script></body></html>

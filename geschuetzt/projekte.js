@@ -1,7 +1,6 @@
 // Projekte im Bereich „In Arbeit“. Neues Projekt: einfach einen weiteren Block in die Liste setzen.
 // Passwort vergessen? Die Links stehen hier offen, sie funktionieren auch ohne Passwort.
 export const projekte=[
-  {name:'Nordschleife',text:'Mit dem GT3 RS',stand:'In Arbeit',link:'nordschleife/',bild:'geschuetzt/nordschleife_bild.webp',icon:'geschuetzt/nordschleife_icon.webp'},
   {name:'Werwolf',text:'Alle in einem Raum, 4 bis 18 Leute',stand:'In Arbeit',link:'werwolf/',bild:'geschuetzt/werwolf_bild.webp',icon:'geschuetzt/werwolf_icon.webp'},
 ];
 // SHA-256 des Passworts. Neuen Wert erzeugen: printf %s 'NeuesPasswort' | shasum -a 256

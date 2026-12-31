@@ -1,0 +1,9 @@
+/* Rennspiel auf der Startseite, nur am Computer (Klasse pc am html-Element, gesetzt in index.html) */
+html:not(.pc) .nur-pc{display:none}
+.gross{padding:0 20px}
+.karte.nord{display:block;width:100%;height:clamp(300px,42vw,500px);min-height:0}
+.karte.nord>picture img{object-position:50% 60%}
+.nord .leiste{background:#14100ab8}
+h3.n-nord{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:clamp(52px,7vw,84px);line-height:.95;text-shadow:0 2px 18px #000b}
+/* ohne Rennspiel wieder erste Zeile, also ohne Trennlinie */
+html:not(.pc) li.nur-pc+li a{border-top:0}html:not(.pc) li.nur-pc+li a::before{display:none}

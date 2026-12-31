@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nordschleife GT3 RS</title>
+<meta name="claude:search" content="3D-Rennspiel im Browser: die komplette Nürburgring-Nordschleife nach Laserscan, dazu Mugello, Yas Marina und der Madring, gefahren im Porsche 911 GT3 RS, BMW M4 GT3 oder Mercedes-AMG GT3. Mit Rundenzeiten, Abschnittszeiten, Geisterauto, Ideallinie, vier Kameras, drei Tageszeiten, Tastatur- und Gamepad-Steuerung.">
+<meta name="description" content="Die komplette Nordschleife nach Laserscan, gefahren im Porsche 911 GT3 RS."><meta name="theme-color" content="#0d110f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="robots" content="noindex"><link rel="stylesheet" href="style.css"></head>
+<body>
+<canvas id="gl"></canvas>
+<div id="hud" hidden>
+  <section id="times"><div id="lapno">Einrollen bis T13</div><div id="lap">0:00.0</div><div id="delta"></div><ol id="secs"></ol><div id="bestrow">Bestzeit <b id="best"></b></div></section>
+  <div id="corner"></div><div id="note" role="status"></div>
+  <svg id="map" viewBox="0 0 100 100"><path id="mp"/><circle id="mg" r="1.7"/><circle id="mc" r="2.4"/></svg><canvas id="nah" hidden></canvas>
+  <section id="dash"><div id="rev"><i></i></div><div class="row"><span id="gear">1</span><span id="kmh">0</span><small>km/h</small></div><div id="ped"><i id="pb"></i><i id="pt"></i></div><div id="lamps"><span id="lt">TC</span><span id="la">ABS</span><span id="ld">DRS</span></div></section>
+</div>
+<div id="fps" hidden></div>
+<main id="menu" hidden></main>
+<button id="fs" title="Vollbild (V)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg><span>Vollbild</span></button>
+<div id="load"><div><h1>Nordschleife</h1><p id="lmsg">Strecke wird geladen</p><div id="bar"><i></i></div></div></div>
+<script type="module" src="game.js"></script></body></html>

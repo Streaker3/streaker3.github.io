@@ -21,7 +21,7 @@ window.ladebild=function(){var z=Math.random()*S,n=0,b,i=new Image();while(n<L.l
 <div id="fps" hidden></div>
 <main id="menu" hidden></main>
 <button id="fs" title="Vollbild (V)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg><span>Vollbild</span></button>
-<div id="load"><script>document.currentScript.replaceWith(erstesBild)</script><div><h1>Nordschleife</h1><p id="lmsg">Strecke wird geladen</p></div><button id="lfs" title="Vollbild (V)" aria-label="Vollbild"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg><span>Vollbild</span></button><div id="bar"><i></i></div></div>
+<div id="warte" role="status"><i></i><span></span></div><div id="load"><script>document.currentScript.replaceWith(erstesBild)</script><div><h1>Nordschleife</h1><p id="lmsg">Strecke wird geladen</p></div><button id="lfs" title="Vollbild (V)" aria-label="Vollbild"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg><span>Vollbild</span></button><div id="bar"><i></i></div></div>
 <script>/* Vollbild steht hier, damit der Knopf schon geht, bevor game.js da ist. Safari kennt nur den Namen mit webkit davor */
 window.istVoll=function(){return !!(document.fullscreenElement||document.webkitFullscreenElement)};
 window.vollText='';window.vollKnopf=function(){['fs','lfs'].forEach(function(k){var b=document.getElementById(k);b.lastElementChild.textContent=istVoll()?'Vollbild beenden':vollText||'Vollbild';b.classList.toggle('text',!istVoll()&&!!vollText)})};

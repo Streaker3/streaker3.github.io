@@ -70,3 +70,5 @@ button[hidden]{display:none}.unten{display:flex;gap:24px 60px;flex-wrap:wrap;jus
 
 /* weiße Schrift vor Schnee lesbar halten */
 .schnee #hud{text-shadow:0 0 3px #000a,0 1px 10px #000b}
+/* Ladezeichen beim Wechsel von Wetter und Tageszeit. Die Drehung läuft über transform und bleibt auch flüssig, wenn das Spiel gerade rechnet */
+#warte{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0a0e0cb3;color:#f1f3ec;font-size:22px;font-weight:600;opacity:0;visibility:hidden;transition:opacity .15s,visibility 0s .15s}#warte.an{opacity:1;visibility:visible;transition:opacity .15s}#warte i{width:54px;height:54px;border-radius:50%;border:4px solid #ffffff2e;border-top-color:#f1f3ec;will-change:transform}#warte.an i{animation:dreh .8s linear infinite}@keyframes dreh{to{transform:rotate(1turn)}}
